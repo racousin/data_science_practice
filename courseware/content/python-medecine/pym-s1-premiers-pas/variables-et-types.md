@@ -66,6 +66,20 @@ notation scientifique écrit les grands et petits nombres :
 
 ---
 
+## À vous : division entière et reste
+
+Une perfusion dure 135 minutes. **Sans exécuter de code**, qu'affiche la
+ligne suivante ? Écrivez la sortie telle que `print` l'afficherait.
+
+```python
+print(135 // 60, 135 % 60)
+```
+
+```mlarena:exercise id={{pym-s1-exercices}} key=division-entiere
+```
+
+---
+
 ## Les flottants sont approchés
 
 Un `float` est stocké en binaire avec environ 16 chiffres significatifs :
@@ -81,7 +95,7 @@ Ce n'est pas une erreur de Python mais du format IEEE 754, commun à tous les
 langages. Conséquence pratique : on ne compare jamais deux flottants avec
 `==`, on arrondit ou on teste un écart (`abs(a - b) < 1e-9`).
 
-<!-- notes: Les étudiants stallent ici : rassurer, cela n'affecte pas les
+<!-- notes: Les étudiants calent ici : rassurer, cela n'affecte pas les
 résultats cliniques (erreur au 17e chiffre), seulement les tests d'égalité. -->
 
 ---
@@ -101,6 +115,19 @@ Opérateurs : `==`, `!=`, `<`, `<=`, `>`, `>=`, et les opérateurs logiques
 `and`, `or`, `not`. Un booléen est un entier déguisé (`True + True` vaut `2`),
 et `bool(0)` vaut `False`, `bool(3)` vaut `True`. Python accepte aussi les
 encadrements : `3.5 <= potassium <= 5.0`.
+
+---
+
+## À vous : la kaliémie normale
+
+La kaliémie (potassium sanguin) est normale entre 3,5 et 5,0 mmol/L, bornes
+comprises. Complétez `kaliemie_normale(potassium_mmol_l)` : elle renvoie
+`True` si la valeur est dans l'intervalle, `False` sinon, avec une seule
+comparaison encadrée et sans `if`. Exemple : `kaliemie_normale(4.2)` vaut
+`True`, `kaliemie_normale(5.6)` vaut `False`.
+
+```mlarena:exercise id={{pym-s1-exercices}} key=kaliemie-normale
+```
 
 ---
 

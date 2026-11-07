@@ -26,7 +26,7 @@
 # discharge charges, or a target encoding fitted on the rows it encodes).
 #
 # Memory is not a concern here: ~9,100 rows x at most 300 float64 columns is
-# ~22 MB. The engine is DPE's anyway (same kernel, same scorer), and the 4Gi
+# ~22 MB. The machine is DPE's anyway (same kernel, same scorer), and the 4Gi
 # env limit is simply unused.
 CONFIG = {
     "name": "MLP S2 — Critical Care Survival",
@@ -37,9 +37,9 @@ CONFIG = {
     "metric2": "auc_train",
     "submission_filename": "submission.csv.gz",
     "max_upload_size_bytes": 50 * 1024 * 1024,
-    # jobpod-file-v1-highmem-1: the engine challenge 191 runs on (file_v1,
-    # high-memory pool). Shared so the two Session 2 challenges behave alike.
-    "engine_id": 27,
+    # The machine challenge 191 runs on (file_v1, high-memory pool). Shared so
+    # the two Session 2 challenges behave alike.
+    "machine": "large",
     # Course bar on module 20 (s2-data-preprocessing). None until the ladder in
     # teacher_expert_pipeline.py has been measured on the shipped split; then
     # set to the AUC that the documented preprocessing steps reach. `attach`

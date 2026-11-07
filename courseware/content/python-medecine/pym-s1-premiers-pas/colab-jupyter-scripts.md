@@ -14,9 +14,12 @@ Google universitaire qui refuse Colab → utiliser un compte personnel. -->
 
 ## Google Colab : un notebook en ligne
 
+Colab est accessible à l'adresse
+[colab.research.google.com](https://colab.research.google.com).
+
 Un **notebook** est une suite de **cellules** : des cellules de texte
 (Markdown) qui expliquent, et des cellules de code que l'on exécute une par
-une avec **Maj + Entrée**. Le résultat s'affiche sous la cellule.
+une avec **Maj + Entrée**.  Le résultat s'affiche sous la cellule.
 
 ```python
 frequence_cardiaque = 88
@@ -32,12 +35,25 @@ perdues à la fermeture.
 
 ---
 
+## À vous : compléter une fonction
+
+Dans les exercices de cette séance, une fonction est déjà déclarée : la ligne
+`def` nomme le calcul et ses **paramètres**, et vous complétez la ligne
+`return`, qui donne le **résultat** (les fonctions sont l'objet de la
+séance 2). Dans le corps, `poids_kg` vaut la valeur passée entre parenthèses.
+
+Complétez `kg_vers_livres(poids_kg)` pour qu'elle renvoie le poids en livres
+(1 kg = 2,20462 livres) : `kg_vers_livres(70)` vaut environ `154.32`.
+
+```mlarena:exercise id={{pym-s1-exercices}} key=kg-vers-livres
+```
+
+---
+
 ## L'état du notebook
 
-Derrière le notebook tourne un interpréteur Python (le *noyau*, ou
-*runtime*). Les variables créées dans une cellule restent en mémoire pour les
-cellules suivantes, **dans l'ordre où on les exécute**, pas dans l'ordre où
-elles sont écrites.
+Derrière le notebook tourne un interpréteur Python (le *noyau*, ou *runtime*). 
+Les variables créées dans une cellule restent en mémoire pour les cellules suivantes, **dans l'ordre où on les exécute**, pas dans l'ordre où elles sont écrites.
 
 ```python
 dose_mg = 500
@@ -52,6 +68,17 @@ correct s'exécute de haut en bas sans erreur.
 
 <!-- notes: Faire l'expérience en direct : exécuter la seconde cellule trois
 fois. C'est la source principale de "ça marchait tout à l'heure". -->
+
+---
+
+## À vous : l'ordre d'exécution
+
+On exécute une fois la cellule `dose_mg = 500`, puis **trois fois** la
+cellule `dose_mg = dose_mg * 2`. Que vaut alors `dose_mg` ? Répondez par un
+nombre, sans exécuter de code.
+
+```mlarena:exercise id={{pym-s1-exercices}} key=etat-notebook
+```
 
 ---
 
@@ -75,10 +102,10 @@ Colab suffit pour ce cours ; une installation locale devient utile pour
 travailler hors ligne ou sur des données qui ne doivent pas quitter
 l'hôpital. Trois options :
 
-- **Anaconda** : Python et des centaines de bibliothèques déjà installées
+- **[Anaconda](https://www.anaconda.com/download)** : Python et des centaines de bibliothèques déjà installées
   (environ 4 Go), avec une interface graphique (*Anaconda Navigator*).
-- **Miniconda** : la même chose sans les bibliothèques (environ 500 Mo).
-- **python.org** (ou `brew install python`, `sudo apt install python3 python3-pip`) :
+- **[Miniconda](https://www.anaconda.com/docs/getting-started/installation)** : la même chose sans les bibliothèques (environ 500 Mo).
+- **[python.org](https://www.python.org/downloads/)** (ou `brew install python`, `sudo apt install python3 python3-pip`) :
   Python seul, on installe ensuite ce dont on a besoin.
 
 On vérifie ensuite dans un terminal :
@@ -87,20 +114,51 @@ On vérifie ensuite dans un terminal :
 python --version      # ou python3 --version
 ```
 
-<!-- notes: Ne pas faire installer en séance. Sous Windows, conseiller Anaconda
+<!-- notes: 
+Ne pas faire installer en séance. Sous Windows, conseiller Anaconda
 (ou WSL pour ceux qui veulent un vrai terminal Linux). -->
 
 ---
 
-## Environnements et paquets
+## Paquets
 
-Un **environnement virtuel** isole les bibliothèques d'un projet de celles
-d'un autre. Avec l'outil standard `venv` et l'installeur `pip` :
+Un **paquet** (ou bibliothèque) ajoute des fonctionnalités à Python.
+
+Par exemple `pandas` pour les tableaux de données. 
+
+On l'installe depuis un terminal avec
+l'installeur `pip` :
+
+```bash
+pip install pandas           # dernière version
+pip install pandas==2.2.3    # version précise
+pip show pandas              # version installée
+```
+
+Avec conda : `conda install pandas`. 
+
+Dans Colab, on installe une bibliothèque avec `!pip install …` dans une cellule.
+
+---
+
+## Environnements
+
+> ⚠️ **Attention :** les bibliothèques sont maintenues par des communautés
+> indépendantes, à des rythmes différents : leurs versions ne sont pas toujours
+> compatibles entre elles.
+
+Deux projets peuvent *exiger des versions incompatibles* d'une même bibliothèque,
+une mise à jour peut *casser une analyse ancienne*, et une étude doit *pouvoir être reproduite avec les mêmes versions*.
+
+$\rightarrow$ Un **environnement virtuel** isole les bibliothèques d'un projet de celles
+d'un autre. 
+
+Avec l'outil standard `venv` :
 
 ```bash
 python -m venv mon_env
 source mon_env/bin/activate      # Windows : mon_env\Scripts\activate
-pip install pandas jupyterlab
+pip install pandas==2.2.3 jupyterlab==1.0.9
 deactivate
 ```
 
@@ -108,10 +166,10 @@ Avec conda, l'équivalent est
 `conda create --name mon_env python=3.12`, puis
 `conda activate mon_env` et `conda install pandas` (ou `pip install`).
 
+<!-- notes:
 Dans l'environnement activé, `jupyter lab` (ou `jupyter notebook`) ouvre
 Jupyter dans le navigateur, à l'adresse `localhost:8888` : c'est l'équivalent
-local de Colab. Dans Colab, on installe une bibliothèque avec `!pip install …`
-dans une cellule.
+local de Colab. -->
 
 ---
 
@@ -127,8 +185,12 @@ Quelques commandes de terminal (Linux, macOS, WSL sous Windows) suffisent :
 | `grep` | chercher un texte dans un fichier | `grep "I21" diagnostics.csv` |
 | `python`, `pip` | lancer Python, installer un paquet | `python imc.py` |
 
+Pour aller plus loin : ce
+[tutoriel sur la ligne de commande](https://command-line-tutorial.readthedocs.io/index.html)
+(en anglais).
+
 Pour écrire des scripts, on utilise un **IDE** (environnement de
-développement intégré) : **VS Code** ou **PyCharm** colorent le code,
+développement intégré) : **[VS Code](https://code.visualstudio.com/)** ou **[PyCharm](https://www.jetbrains.com/pycharm/)** colorent le code,
 complètent les noms, signalent les erreurs et ouvrent aussi les notebooks.
 D'autres outils viendront plus tard : `pytest` pour tester, `pylint` pour
 relire (séance 7).

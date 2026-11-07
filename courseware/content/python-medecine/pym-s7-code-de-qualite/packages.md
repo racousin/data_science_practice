@@ -38,6 +38,18 @@ Le bloc `if __name__ == "__main__":` ne s'exécute que si l'on lance le fichier
 
 ---
 
+## Entraînement : le bloc `__main__`
+
+Écrivez une fonction `imc(poids_kg, taille_m)` qui renvoie le poids divisé par
+le carré de la taille, puis un bloc `if __name__ == "__main__":` qui affiche
+`imc(70, 1.75)`. La vérification **importe** votre code : rien ne doit
+s'afficher à l'import.
+
+```mlarena:exercise id={{pym-s7-exercices}} key=main-guard
+```
+
+---
+
 ## Le problème du dossier courant
 
 ```python
@@ -152,6 +164,17 @@ imc(70, 1.75)        # 22.86
 
 Dans un notebook déjà démarré, un package installé pendant la session n'est visible
 qu'après redémarrage du noyau (ou en ajoutant son dossier à `sys.path`).
+
+---
+
+## Entraînement : installer pour développer
+
+Vous modifiez `scores.py` toutes les cinq minutes et voulez que chaque
+modification soit prise en compte sans réinstaller `medcalc`. Quelle commande
+lancez-vous, depuis le dossier du projet ?
+
+```mlarena:exercise id={{pym-s7-exercices}} key=pip-editable
+```
 
 ---
 

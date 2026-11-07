@@ -43,6 +43,16 @@ Seuls les noms importés existent : après `from statistics import mean`, appele
 
 ---
 
+## À vous : ce qui n'est pas importé
+
+Un programme commence par `from statistics import mean`, puis appelle
+`median([1, 2, 3])`. Que se passe-t-il ?
+
+```mlarena:exercise id={{pym-s4-exercices}} key=nom-non-importe
+```
+
+---
+
 ## Ne pas utiliser `import *`
 
 `from module import *` importe tous les noms d'un coup, sans dire lesquels. Deux
@@ -79,6 +89,21 @@ random.choice(["traitement", "placebo"])            # tirage au sort d'un bras
 
 ---
 
+## À vous : résumer des glycémies
+
+Avec le module `statistics` de la bibliothèque standard, écrivez
+`resume_glycemies(valeurs)`, qui reçoit une liste de glycémies (mmol/L) et
+renvoie un dictionnaire à trois clés : `"moyenne"` (`mean`, arrondie à
+2 décimales), `"mediane"` (`median`) et `"ecart_type"` (l'écart-type de
+l'échantillon, `stdev`, arrondi à 2 décimales). Exemple :
+`resume_glycemies([5.4, 6.1, 7.8, 5.9])` vaut
+`{"moyenne": 6.3, "mediane": 6.0, "ecart_type": 1.04}`.
+
+```mlarena:exercise id={{pym-s4-exercices}} key=stats-glycemies
+```
+
+---
+
 ## Installer un package
 
 Un package qui n'est pas dans la bibliothèque standard s'installe avec un gestionnaire
@@ -110,7 +135,7 @@ s'importe par son nom, sans l'extension :
 
 ```python
 import calculs_medicaux as cm
-cm.imc(72, 1.80)                 # 22.2
+cm.imc(72, 1.80)                 # 22.22222222222222
 ```
 
 Dans Colab, la commande magique `%%writefile calculs_medicaux.py` en tête de cellule

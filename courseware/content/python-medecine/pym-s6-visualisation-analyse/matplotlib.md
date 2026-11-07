@@ -76,6 +76,24 @@ points dépend d'une troisième variable (`s=`) s'appelle un *bubble plot*.
 
 ---
 
+## À vous : une courbe de température
+
+Écrivez `tracer_temperature(heures, temperatures)`, qui reçoit deux listes de
+même longueur, crée une figure avec `fig, ax = plt.subplots()`, trace la
+**courbe** de la température en fonction de l'heure, nomme l'axe x `"Heure"`,
+l'axe y avec son unité (il doit contenir `°C`, par exemple
+`"Température (°C)"`), ajoute un titre, et **renvoie `ax`**.
+
+Exemple : `tracer_temperature([0, 6, 12], [37.1, 38.4, 39.0])` renvoie un
+Axes qui contient une seule courbe de trois points.
+
+```mlarena:exercise id={{pym-s6-exercices}} key=courbe-temperature
+```
+
+<!-- notes: Entraînement, non noté. La vérification lit la courbe, les étiquettes et le titre de l'Axes renvoyé. -->
+
+---
+
 ## Plusieurs graphiques : subplots
 
 `plt.subplots(nlignes, ncolonnes)` renvoie la figure et un **tableau d'Axes**,
@@ -118,6 +136,22 @@ traitement). `ax.set_ylim(80, 100)` fixe les bornes ; `fig.suptitle` titre la
 figure entière.
 
 <!-- notes: Le seuil 92 % est un repère pédagogique (cible usuelle de SpO2 chez l'adulte sans BPCO : 92-96 %), pas une règle de décision. Dans la source du cours, "plt.subtitle" n'existe pas : c'est fig.suptitle / plt.suptitle. -->
+
+---
+
+## À vous : un seuil et une légende
+
+Écrivez `tracer_spo2(heures, spo2, seuil)`. `heures` est une liste ; `spo2`
+est un dictionnaire `{identifiant du patient: liste des SpO2}`, par exemple
+`{"R01": [97, 96, 96], "R02": [95, 92, 89]}`. La fonction trace une courbe
+par patient avec `label=` égal à son identifiant, une ligne horizontale à la
+valeur `seuil` (`ax.axhline`), ajoute la légende, et renvoie `ax`.
+
+Avec deux patients, l'Axes contient donc trois lignes : deux courbes et le
+seuil.
+
+```mlarena:exercise id={{pym-s6-exercices}} key=seuil-spo2
+```
 
 ---
 

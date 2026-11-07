@@ -8,16 +8,16 @@ No network and no SDK: a fake client records every call `build_one` and
 is covered, and why each one exists:
 
 * a package with none of the optional keys makes exactly the calls it made
-  before they existed — `submission.csv` through the text route, no engine
+  before they existed — `submission.csv` through the text route, no machine
   call, no extra settings — because six live challenges are built that way;
 * a `submission.csv.gz` package sends its name and upload cap as settings,
-  pins its engine first, and uploads its benchmark as bytes under the
+  pins its machine first, and uploads its benchmark as bytes under the
   configured name — the multipart route stores a file under the part's name,
   so uploading `benchmark_submission.csv.gz` without `filename=` would leave
   the benchmark run looking for a file that is not there;
 * public files that are hand-written (EXPERTISE.md) are found in the package
   directory, and private labels need not be called `y_test.csv`;
-* the server disagreeing with the package (engine, submission name) stops the
+* the server disagreeing with the package (machine, submission name) stops the
   build rather than letting the benchmark fail one step later;
 * a missing file stops `refresh` before it stops the live challenge;
 * a package can only be selected under its own course, so `publish` on one
@@ -47,10 +47,10 @@ METRICS = [{"key": "auc", "label": "AUC", "source": "env", "agg": "mean", "order
 
 
 class FakeClient:
-    def __init__(self, *, existing=None, engine_echo=None, stored_name=None):
+    def __init__(self, *, existing=None, machine_echo=None, stored_name=None):
         self.calls = []
         self.existing = existing or []
-        self.engine_echo = engine_echo
+        self.machine_echo = machine_echo
         self.stored_name = stored_name
         self.settings = {"submission_filename": "submission.csv",
                          "max_upload_size_bytes": 100 * 1024 * 1024,
@@ -74,15 +74,19 @@ class FakeClient:
         self._log("create_competition", **kwargs)
         return {"challenge_id": 7}
 
-    def update_challenge_configuration(self, cid, **fields):
-        self._log("update_challenge_configuration", cid, **fields)
-        echoed = self.engine_echo if self.engine_echo is not None else fields["engine_id"]
-        return {"engine_id": echoed}
+    def machines(self, kernel_version=None):
+        self._log("machines", kernel_version)
+        return [{"id": 3, "name": "small"}, {"id": 42, "name": "large"}]
 
     def set_competition_markdown(self, cid, body):
         self._log("set_competition_markdown", cid)
 
     def update_settings(self, cid, **settings):
+        if "machine_id" in settings:
+            # The machine pin is its own call, logged apart from the settings.
+            self._log("pin_machine", cid, **settings)
+            echoed = self.machine_echo if self.machine_echo is not None else settings["machine_id"]
+            return {"configuration": {"machine_id": echoed}, "evaluation": {}}
         self._log("update_settings", cid, **settings)
         for key in ("submission_filename", "max_upload_size_bytes", "simulation_timeout_sec"):
             if key in settings:
@@ -187,7 +191,7 @@ def dpe_package(root, bench_bytes=None, **overrides):
     cfg = base_config(
         submission_filename="submission.csv.gz",
         max_upload_size_bytes=200 * 1024 * 1024,
-        engine_id=42,
+        machine="large",
         public_files=["train.csv.gz", "test.csv.gz", "EXPERTISE.md",
                       "DICTIONNAIRE.md", "sample_submission.csv.gz"],
         private_files=["labels_train.csv", "labels_test.csv"],
@@ -212,7 +216,7 @@ def test_legacy_package_builds_as_before(packages):
     client = FakeClient()
     bc.build_one(client, bc.load_config("legacy"), {}, "http://test")
 
-    assert "update_challenge_configuration" not in client.names()
+    assert "pin_machine" not in client.names()
     assert "upload_benchmark_file" not in client.names()
     (settings,) = client.kwargs_of("update_settings")
     assert "submission_filename" not in settings
@@ -222,15 +226,15 @@ def test_legacy_package_builds_as_before(packages):
     assert client.names()[-1] == "start_competition"
 
 
-def test_gz_package_pins_engine_sets_name_and_uploads_bytes(packages):
+def test_gz_package_pins_machine_sets_name_and_uploads_bytes(packages):
     pkg_dir = dpe_package(packages)
     client = FakeClient()
     bc.build_one(client, bc.load_config("dpe"), {}, "http://test")
 
     names = client.names()
-    # The engine is pinned before anything is uploaded to the challenge.
-    assert names.index("update_challenge_configuration") < names.index("set_competition_markdown")
-    assert client.kwargs_of("update_challenge_configuration") == [{"engine_id": 42}]
+    # The machine is pinned before anything is uploaded to the challenge.
+    assert names.index("pin_machine") < names.index("set_competition_markdown")
+    assert client.kwargs_of("pin_machine") == [{"machine_id": 42}]
 
     (settings,) = client.kwargs_of("update_settings")
     assert settings["submission_filename"] == "submission.csv.gz"
@@ -249,17 +253,25 @@ def test_gz_package_pins_engine_sets_name_and_uploads_bytes(packages):
     assert env_files == ["labels_train.csv", "labels_test.csv"]
 
 
-def test_engine_id_none_keeps_the_kind_default(packages):
-    dpe_package(packages, engine_id=None)
+def test_machine_none_keeps_the_kind_default(packages):
+    dpe_package(packages, machine=None)
     client = FakeClient()
     bc.build_one(client, bc.load_config("dpe"), {}, "http://test")
-    assert "update_challenge_configuration" not in client.names()
+    assert "pin_machine" not in client.names()
 
 
-def test_server_reporting_another_engine_stops_the_build(packages):
+def test_unknown_machine_stops_the_build(packages):
+    dpe_package(packages, machine="huge")
+    client = FakeClient()
+    with pytest.raises(RuntimeError, match="no machine 'huge'"):
+        bc.build_one(client, bc.load_config("dpe"), {}, "http://test")
+    assert "set_competition_markdown" not in client.names()
+
+
+def test_server_reporting_another_machine_stops_the_build(packages):
     dpe_package(packages)
-    client = FakeClient(engine_echo=5)
-    with pytest.raises(RuntimeError, match="engine 42"):
+    client = FakeClient(machine_echo=5)
+    with pytest.raises(RuntimeError, match="machine id 5"):
         bc.build_one(client, bc.load_config("dpe"), {}, "http://test")
     assert "run_benchmark" not in client.names()
 
@@ -331,8 +343,9 @@ def test_refresh_checks_files_before_stopping_the_challenge(packages):
     ({"submission_filename": "submission.csv.gz_"}, "bare file name"),
     ({"submission_filename": "soumission-é.csv.gz"}, "bare file name"),
     ({"max_upload_size_bytes": "200MB"}, "max_upload_size_bytes"),
-    ({"engine_id": True}, "engine_id"),
-    ({"engine_id": "42"}, "engine_id"),
+    ({"machine": 42}, "machine must be a machine name"),
+    ({"machine": ""}, "machine must be a machine name"),
+    ({"engine_id": 27}, "engine_id is gone"),
     ({"pass_threshold": "0.8"}, "pass_threshold must be a number"),
     ({"pass_threshold": True}, "pass_threshold must be a number"),
     ({"expert_expected_score": "0.9"}, "expert_expected_score must be a number"),
@@ -501,9 +514,8 @@ def test_fake_client_matches_the_sdk():
             "metrics", "deployment_nb_constraint_run",
             "deployment_nb_initial_score_run"} <= set(params("update_settings"))
     assert "filename" in params("upload_benchmark_file")
-    assert any(p.kind is inspect.Parameter.VAR_KEYWORD
-               for p in params("update_challenge_configuration").values())
-    assert "engine_id" in MLArenaClient._ADMIN_CONFIGURATION_FIELDS
+    assert "machine_id" in params("update_settings")
+    assert "kernel_version" in params("machines")
 
 
 def test_publish_only_touches_the_selected_course(packages, monkeypatch):
@@ -523,3 +535,69 @@ def test_publish_only_touches_the_selected_course(packages, monkeypatch):
     monkeypatch.setattr(bc, "connect", lambda scope, base_url: Publisher())
     bc.do_publish(Args)
     assert published == [(183, True)]
+
+
+# --------------------------------------------------------------------------- #
+# exercise_v1 sets
+# --------------------------------------------------------------------------- #
+class FakeExerciseClient(FakeClient):
+    def __init__(self, *, existing=None, live_env=None, conf=None, status="started"):
+        super().__init__(existing=existing)
+        self.live_env = live_env
+        self.conf = dict(conf or {"env_cpu_request": "200m", "env_memory_request": "256Mi"})
+        for c in self.existing:
+            c.setdefault("status", status)
+
+    def list_env_files(self, cid):
+        return {"files": {} if self.live_env is None else {"env.py": {"content": self.live_env}}}
+
+    def creator_challenge(self, cid):
+        return {"configuration": dict(self.conf)}
+
+    def update_settings(self, cid, **settings):
+        self._log("update_settings", cid, **settings)
+        self.conf.update(settings)
+        return {"configuration": dict(self.conf), "evaluation": {}}
+
+    def exercise_admin(self, cid):
+        return {"env_status": "ready", "exercises": [{"is_active": True, "points": 2}]}
+
+
+def exercise_package(root):
+    d = root / "ex"
+    d.mkdir()
+    (d / "config.py").write_text("CONFIG = " + repr({
+        "name": "Ex set", "kernel_version": "exercise_v1", "course": "c",
+        "module_slug": "m1", "label": "Module 1", "pass_threshold": 70.0}) + "\n")
+    (d / "env.py").write_text("class Env:\n    def __init__(self):\n        pass\n")
+    (d / "overview.md").write_text("# ex\n")
+    return d
+
+
+def test_new_exercise_set_is_sized_before_it_starts(packages):
+    exercise_package(packages)
+    client = FakeExerciseClient()
+    bc.build_exercise_one(client, bc.load_config("ex"), {}, "http://test")
+    names = client.names()
+    assert client.kwargs_of("update_settings") == [bc.EXERCISE_POD_SIZING]
+    assert names.index("update_settings") < names.index("start_competition")
+
+
+def test_started_set_with_platform_sizing_is_restarted(packages):
+    d = exercise_package(packages)
+    client = FakeExerciseClient(existing=[{"id": 9, "name": "Ex set"}],
+                                live_env=(d / "env.py").read_text())
+    bc.build_exercise_one(client, bc.load_config("ex"), {}, "http://test")
+    names = client.names()
+    assert names.index("stop_competition") < names.index("update_settings") \
+        < names.index("start_competition")
+
+
+def test_started_set_already_sized_is_left_running(packages):
+    d = exercise_package(packages)
+    client = FakeExerciseClient(existing=[{"id": 9, "name": "Ex set"}],
+                                live_env=(d / "env.py").read_text(),
+                                conf=bc.EXERCISE_POD_SIZING)
+    bc.build_exercise_one(client, bc.load_config("ex"), {}, "http://test")
+    assert "stop_competition" not in client.names()
+    assert "update_settings" not in client.names()

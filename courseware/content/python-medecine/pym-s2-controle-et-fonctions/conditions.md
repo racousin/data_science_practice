@@ -36,6 +36,21 @@ de l'OMS pour l'adulte.
 
 ---
 
+## À vous : le statut thermique
+
+Écrivez `statut_temperature(t)`, qui renvoie `"hypothermie"` sous 36,0 °C,
+`"fièvre"` à partir de 38,0 °C (inclus) et `"normale"` entre les deux, avec
+une chaîne `if / elif / else`. Comme en séance 1, la ligne `def` est
+donnée ; écrivez un `return` dans chaque branche (le premier `return` atteint
+termine la fonction). Exemples : `statut_temperature(37.2)` vaut
+`"normale"`, `statut_temperature(38.0)` vaut `"fièvre"`. Cet exercice
+d'entraînement ne compte pas dans la note.
+
+```mlarena:exercise id={{pym-s2-exercices}} key=statut-temperature
+```
+
+---
+
 ## L'indentation fait partie de la syntaxe
 
 Le bloc exécuté sous une condition est défini par son **retrait** (4 espaces),
@@ -92,6 +107,24 @@ if not commentaire:
 
 Un booléen est aussi un entier : `True + True` vaut `2`. C'est commode pour
 compter des critères remplis.
+
+---
+
+## À vous : lire des conditions
+
+**Sans exécuter de code**, qu'affiche ce programme ? Rappel : la priorité est
+`not` > `and` > `or`, et `True` vaut 1 dans une addition.
+
+```python
+fr, pas, glasgow = 20, 95, 15
+a = fr >= 22 or pas <= 100
+b = 90 <= pas < 100 and not glasgow < 15
+c = (fr >= 22) + (pas <= 100) + (glasgow < 15)
+print(a, b, c)
+```
+
+```mlarena:exercise id={{pym-s2-exercices}} key=lire-conditions
+```
 
 ---
 

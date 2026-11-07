@@ -92,6 +92,21 @@ class ExamenImagerie(Examen):
 
 ---
 
+## À vous : un médecin est un soignant
+
+La classe `Soignant(nom)` est donnée ; sa méthode `presentation()` renvoie
+`"Je suis <nom>"`. Écrivez la classe `Medecin`, qui **hérite** de `Soignant` :
+son constructeur reçoit `nom` et `specialite`, appelle celui de la mère avec
+`super()`, et range `specialite`. Sa méthode `presentation()` réutilise celle
+de la mère :
+`Medecin("Dr Martin", "cardiologie").presentation()` vaut
+`"Je suis Dr Martin, médecin (cardiologie)"`.
+
+```mlarena:exercise id={{pym-s4-exercices}} key=heritage-medecin
+```
+
+---
+
 ## Polymorphisme
 
 Des objets de classes différentes répondent au même appel, chacun à sa manière :
@@ -108,6 +123,23 @@ for examen in dossier:
 `isinstance(examen, Examen)` vaut `True` pour les deux objets : un objet d'une classe
 fille est aussi une instance de la classe mère. `issubclass(ExamenImagerie, Examen)`
 teste la relation entre classes.
+
+---
+
+## À vous : `isinstance` et `issubclass`
+
+Avec les classes `Examen`, `ExamenBiologique(Examen)` et
+`ExamenImagerie(Examen)` de cette leçon, **sans exécuter de code**,
+qu'affiche ce programme ?
+
+```python
+k = ExamenBiologique("P0002", "2026-10-12", 4.1, "mmol/L", 3.5, 5.0)
+print(isinstance(k, Examen), isinstance(k, ExamenImagerie),
+      issubclass(Examen, ExamenBiologique))
+```
+
+```mlarena:exercise id={{pym-s4-exercices}} key=lire-polymorphisme
+```
 
 ---
 

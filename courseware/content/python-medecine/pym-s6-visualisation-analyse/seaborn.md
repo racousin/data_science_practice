@@ -35,6 +35,22 @@ Changer de graphique, c'est changer le nom de la fonction, pas les arguments.
 
 ---
 
+## À vous : un histogramme
+
+Écrivez `histogramme(df, colonne)` : elle crée `fig, ax = plt.subplots()`,
+trace l'histogramme de la colonne `colonne` du DataFrame `df` avec
+`sns.histplot(..., ax=ax)`, et renvoie `ax`. seaborn nomme l'axe x d'après la
+colonne : `histogramme(ic, "age").get_xlabel()` vaut `"age"`.
+
+La vérification passe un petit tableau de 12 patients (colonnes `age`,
+`fraction_ejection`, `creatinine`, `deces`...) et compte les patients dans les
+barres.
+
+```mlarena:exercise id={{pym-s6-exercices}} key=histogramme-colonne
+```
+
+---
+
 ## Trois familles, deux niveaux
 
 ![Les fonctions figure-level relplot, displot, catplot et leurs fonctions axes-level](assets/pym-s6-visualisation-analyse/seaborn-overview.png)
@@ -100,6 +116,21 @@ Une barre sans barre d'erreur cache la dispersion : préférer un `boxplot` ou
 ajouter les points (`stripplot`) dès que les effectifs sont petits.
 
 <!-- notes: errorbar="sd" affiche l'écart-type à la place de l'IC. Rappeler que l'IC porte sur la moyenne, pas sur les individus. -->
+
+---
+
+## À vous : une boîte par groupe
+
+Écrivez `boite_par_deces(df, colonne)` : une boîte à moustaches
+(`sns.boxplot`) de la colonne `colonne` pour chaque valeur de `deces`
+(`deces` sur l'axe x, la colonne sur l'axe y), dans un Axes créé par
+`plt.subplots()`, que la fonction renvoie.
+
+Exemple : `boite_par_deces(ic, "fraction_ejection")` donne deux boîtes,
+graduées `0` et `1`, et l'axe y `"fraction_ejection"`.
+
+```mlarena:exercise id={{pym-s6-exercices}} key=boite-par-deces
+```
 
 ---
 

@@ -47,6 +47,21 @@ s[::2]             # 'T 4/1' : un caractère sur deux
 
 ---
 
+## À vous : découper un code CIM-10
+
+Le code CIM-10 `E11.9` désigne un diabète de type 2 sans complication.
+**Sans exécuter de code**, qu'affiche ce programme ?
+
+```python
+code_cim = "E11.9"
+print(code_cim[:3], code_cim[-1])
+```
+
+```mlarena:exercise id={{pym-s1-exercices}} key=tranche-cim
+```
+
+---
+
 ## Les méthodes de `str`
 
 Une **méthode** est une fonction attachée à une valeur, appelée avec un point.
@@ -99,6 +114,18 @@ print(f"{0.237:.0%}")                # 24%
 `.1f` : une décimale ; `8.2f` : deux décimales sur 8 caractères ; `%` :
 pourcentage. Le format n'arrondit que l'**affichage**, la variable reste
 inchangée.
+
+---
+
+## À vous : une étiquette d'IMC
+
+Complétez `etiquette(nom, imc)` : elle renvoie, avec une f-string, le texte
+`"<nom> : IMC = <imc>"`, l'IMC affiché avec **une** décimale. Exemple :
+`etiquette("Mme Martin", 27.68166)` vaut `"Mme Martin : IMC = 27.7"`, et
+`etiquette("Mme Petit", 20)` vaut `"Mme Petit : IMC = 20.0"`.
+
+```mlarena:exercise id={{pym-s1-exercices}} key=etiquette-imc
+```
 
 ---
 

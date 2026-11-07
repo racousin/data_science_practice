@@ -15,7 +15,7 @@ jouer. La plateforme le fait jouer contre les agents des autres participants.
 | Action | un entier de `0` à `6` : la colonne où lâcher le jeton |
 | Observation | tableau NumPy de forme `(6, 7, 2)`, valeurs `0` ou `1` |
 | Coups autorisés | `action_mask`, 7 valeurs `0` / `1` |
-| Parties par match | 10 (les places de premier et second joueur alternent) |
+| Parties par match | 10 (la place de premier ou de second joueur est tirée au sort à chaque partie) |
 | Classement | ELO |
 
 Environnement utilisé : [PettingZoo Connect Four](https://pettingzoo.farama.org/environments/classic/connect_four/)

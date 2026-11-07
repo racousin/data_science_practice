@@ -1,0 +1,665 @@
+{
+  "https://ml-arena.com": {
+    "course_id": 20,
+    "lessons": {
+      "pfz-01-first-steps/booleans": 299,
+      "pfz-01-first-steps/check": 301,
+      "pfz-01-first-steps/running-python": 297,
+      "pfz-01-first-steps/strings-and-f-strings": 300,
+      "pfz-01-first-steps/variables-and-numbers": 298,
+      "pfz-02-decisions-and-loops/break-and-continue": 305,
+      "pfz-02-decisions-and-loops/check": 306,
+      "pfz-02-decisions-and-loops/for-and-range": 303,
+      "pfz-02-decisions-and-loops/if-elif-else": 302,
+      "pfz-02-decisions-and-loops/while-loops": 304,
+      "pfz-03-functions/check": 311,
+      "pfz-03-functions/parameters-and-defaults": 307,
+      "pfz-03-functions/raising-errors-and-lambda": 310,
+      "pfz-03-functions/return-values": 308,
+      "pfz-03-functions/scope": 309,
+      "pfz-04-lists-and-tuples/check": 316,
+      "pfz-04-lists-and-tuples/comprehensions": 314,
+      "pfz-04-lists-and-tuples/indexing-and-slicing": 312,
+      "pfz-04-lists-and-tuples/methods-and-mutability": 313,
+      "pfz-04-lists-and-tuples/sorting-enumerate-zip": 315,
+      "pfz-05-dicts-and-sets/check": 321,
+      "pfz-05-dicts-and-sets/counting-and-grouping": 318,
+      "pfz-05-dicts-and-sets/dict-basics": 317,
+      "pfz-05-dicts-and-sets/nested-data": 319,
+      "pfz-05-dicts-and-sets/sets": 320,
+      "pfz-06-text-and-files/check": 326,
+      "pfz-06-text-and-files/csv-files": 325,
+      "pfz-06-text-and-files/parsing-text": 323,
+      "pfz-06-text-and-files/reading-and-writing-files": 324,
+      "pfz-06-text-and-files/string-methods": 322,
+      "pfz-07-errors-and-testing/check": 330,
+      "pfz-07-errors-and-testing/exceptions": 327,
+      "pfz-07-errors-and-testing/reading-a-traceback": 328,
+      "pfz-07-errors-and-testing/writing-tests": 329,
+      "pfz-08-objects-and-classes/check": 335,
+      "pfz-08-objects-and-classes/classes-and-methods": 331,
+      "pfz-08-objects-and-classes/inheritance": 334,
+      "pfz-08-objects-and-classes/properties": 333,
+      "pfz-08-objects-and-classes/special-methods": 332,
+      "pfz-09-standard-library/check": 340,
+      "pfz-09-standard-library/collections": 337,
+      "pfz-09-standard-library/datetime-and-json": 339,
+      "pfz-09-standard-library/imports-and-packages": 336,
+      "pfz-09-standard-library/itertools-and-math": 338,
+      "pfz-10-numpy/aggregation": 344,
+      "pfz-10-numpy/arrays-and-dtypes": 341,
+      "pfz-10-numpy/broadcasting": 343,
+      "pfz-10-numpy/check": 345,
+      "pfz-10-numpy/vectorised-arithmetic-and-masks": 342,
+      "pfz-11-pandas/check": 350,
+      "pfz-11-pandas/cleaning-data": 348,
+      "pfz-11-pandas/groupby-and-merge": 349,
+      "pfz-11-pandas/read-and-inspect": 346,
+      "pfz-11-pandas/select-and-filter": 347,
+      "pfz-12-project-connect-four/check": 355,
+      "pfz-12-project-connect-four/rule-based-agent": 352,
+      "pfz-12-project-connect-four/search": 354,
+      "pfz-12-project-connect-four/testing-the-agent": 353,
+      "pfz-12-project-connect-four/the-game": 351
+    },
+    "modules": {
+      "pfz-01-first-steps": 50,
+      "pfz-02-decisions-and-loops": 51,
+      "pfz-03-functions": 52,
+      "pfz-04-lists-and-tuples": 53,
+      "pfz-05-dicts-and-sets": 54,
+      "pfz-06-text-and-files": 55,
+      "pfz-07-errors-and-testing": 56,
+      "pfz-08-objects-and-classes": 57,
+      "pfz-09-standard-library": 58,
+      "pfz-10-numpy": 59,
+      "pfz-11-pandas": 60,
+      "pfz-12-project-connect-four": 61
+    },
+    "published": {
+      "course": {
+        "code": "PYZERO-2026",
+        "description": "A first course in Python for complete beginners, in twelve modules of about three hours. No programming background is assumed.\n\nYou learn the language (values, decisions, loops, functions, lists, dictionaries, text and files, errors and tests, classes, the standard library), then the two libraries every data workflow starts with: NumPy and pandas.\n\nEvery module ends with a check you do inside the lesson: you write code under the exercise, press Check, and the platform runs it against hidden tests within a second. A module is validated at 70 %. The last module is a project: a Connect Four player that plays the other students' players on ML-Arena.",
+        "end_date": "2027-07-31",
+        "instructor_name": "Raphael Cousin",
+        "name": "Python from Zero",
+        "start_date": "2026-11-09",
+        "visibility": "public"
+      },
+      "lessons": {
+        "pfz-01-first-steps/booleans": {
+          "body": "2b73031ff93d5b2146f0649de02ce98b6ea92340b9b48180257aba129176514a",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Booleans and Comparisons"
+        },
+        "pfz-01-first-steps/check": {
+          "body": "7a2e1203de33c7cbd66ed1c8ba138e53f272fc4fba66953d65eb67a3db9ebcf4",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 1"
+        },
+        "pfz-01-first-steps/running-python": {
+          "body": "18085b198c3a1033c5f408d7c1295926a1d99282eb8c4603479335a57ad68800",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Running Python"
+        },
+        "pfz-01-first-steps/strings-and-f-strings": {
+          "body": "42e2207c583ad4f67d9caebef18f3f95e6157c13896b16d9e153c4191bf2744e",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Strings and f-strings"
+        },
+        "pfz-01-first-steps/variables-and-numbers": {
+          "body": "ec2ae5b640afdb1576bf2bf2171e860c6dfdb874eca528b296bd398298b4cc04",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Variables and Numbers"
+        },
+        "pfz-02-decisions-and-loops/break-and-continue": {
+          "body": "d760e3c1a4c6205db15ec7bd63478d35e5ccbbb1c303010458a734731741db9b",
+          "estimated_minutes": 20,
+          "gated": false,
+          "is_published": true,
+          "title": "break and continue"
+        },
+        "pfz-02-decisions-and-loops/check": {
+          "body": "115c5b89a64822d0ec853c014236b50c8a955b6073fcbcc17c35028c201d7cba",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 2"
+        },
+        "pfz-02-decisions-and-loops/for-and-range": {
+          "body": "6d3918878ab3428b58aadb7bc4f2d42525edd999bb3fc7ebbfb55b33c5808a83",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "for and range"
+        },
+        "pfz-02-decisions-and-loops/if-elif-else": {
+          "body": "b9fa64fd4f256d2a5d0990d232a824b2b51e3da55a01457a634529449180218a",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "if, elif, else"
+        },
+        "pfz-02-decisions-and-loops/while-loops": {
+          "body": "d155b6db9e0db3003c03fc7201123d87405497b709ff63c3399d4e6c8d172347",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "while Loops"
+        },
+        "pfz-03-functions/check": {
+          "body": "309c48389e65fde3eb97c3a7dcc0f4738cc69560ddc6246a92d8d04832c59b75",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 3"
+        },
+        "pfz-03-functions/parameters-and-defaults": {
+          "body": "539f6dfa3bc1123f0a445645148e2d5023977dea774136850035c7e43af97348",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Parameters and Defaults"
+        },
+        "pfz-03-functions/raising-errors-and-lambda": {
+          "body": "821ed2f4ef305be81ef8bc036d9a09b0d17c5518d2f2fb85963c5fba3ea274c2",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Raising Errors and lambda"
+        },
+        "pfz-03-functions/return-values": {
+          "body": "ce537747a75e28fadc3588ee5bdbf48b5009b04951c1279986132ba9d0373223",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Return Values"
+        },
+        "pfz-03-functions/scope": {
+          "body": "ee5afacacf78802439f78adecdded37797d97b40c69d1c39c39363dc4d46cb20",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Scope"
+        },
+        "pfz-04-lists-and-tuples/check": {
+          "body": "0fcdd215f39aa7b6c916be73c77189ac82d98d78ff7aa50e33766e46c83973e6",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 4"
+        },
+        "pfz-04-lists-and-tuples/comprehensions": {
+          "body": "4d7fd36e2c743086908293620b97f8fb769ecf6d118a6c2f1082f90ed4950f9e",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Comprehensions"
+        },
+        "pfz-04-lists-and-tuples/indexing-and-slicing": {
+          "body": "928f405b637d8b0db76047d480324303fdaa36ca3a8accd12a0863facf75c45f",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Indexing and Slicing"
+        },
+        "pfz-04-lists-and-tuples/methods-and-mutability": {
+          "body": "f0d36f1d550662a91da9b59a920539e61d1d7d7ff35176c1474e7e0f6bf0b1d8",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "List Methods and Mutability"
+        },
+        "pfz-04-lists-and-tuples/sorting-enumerate-zip": {
+          "body": "f07b1af84eadeaea9a3f11ddf98f77db7fce0d7e6ca2420e78a13e9c868bbd87",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Sorting, enumerate and zip"
+        },
+        "pfz-05-dicts-and-sets/check": {
+          "body": "e323748f082e28e5ddb979ae16a55857e8bc3c194654e4dcd059664cda0291a2",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 5"
+        },
+        "pfz-05-dicts-and-sets/counting-and-grouping": {
+          "body": "dfc12fb1771e2b0d4f5f8eb1715abf1d2e0538a5cc7d725e01e9181b00cedccf",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Counting and Grouping"
+        },
+        "pfz-05-dicts-and-sets/dict-basics": {
+          "body": "579429bc215f49ff86a5c1bf3bf8e8c18ec9efd24290a24b6e270c928c834f05",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Dictionary Basics"
+        },
+        "pfz-05-dicts-and-sets/nested-data": {
+          "body": "3349e7874032086dc84648fc3429541e5602326906e1cec9cc26b83b09569385",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Nested Data"
+        },
+        "pfz-05-dicts-and-sets/sets": {
+          "body": "0a5cd86d64257795bd2e8692feca3e1d412e06e96f997740d78e741cfc5f0f2a",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Sets"
+        },
+        "pfz-06-text-and-files/check": {
+          "body": "0b6055594309cad0f3b747219fddbda1a46bf928935213e945034183383a345b",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 6"
+        },
+        "pfz-06-text-and-files/csv-files": {
+          "body": "af2ebe3681779e59ed31ebc66645d69614f48b60b9f6ba963649ed400455e590",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "CSV Files"
+        },
+        "pfz-06-text-and-files/parsing-text": {
+          "body": "f12dc19cf0d11d12ba9e65da1658a2af5523e6289b2671715c6635ba53afb070",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Parsing Text"
+        },
+        "pfz-06-text-and-files/reading-and-writing-files": {
+          "body": "baac215eb9d0d7134b518b5a84a7a7e5ae93eb99358dddf35a5cd4fb2e8a27b2",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Reading and Writing Files"
+        },
+        "pfz-06-text-and-files/string-methods": {
+          "body": "99e9b00dd5c19eb35755393d58383eb726b6d00bd49a6c6cd2c36d8815842f73",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "String Methods"
+        },
+        "pfz-07-errors-and-testing/check": {
+          "body": "64e7d61856762b511cf5fd196ccaf890d7bd047c17326d1763e3b64a0606d722",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 7"
+        },
+        "pfz-07-errors-and-testing/exceptions": {
+          "body": "f366abfea64739af1b6d901bc3b84751ca62a2cd3eeeeafe3bab26cd8d72d25d",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Exceptions"
+        },
+        "pfz-07-errors-and-testing/reading-a-traceback": {
+          "body": "1747357994eaf78ec281c543295127edb3e485c2f90cf6d5390f7b6cec11addf",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Reading a Traceback"
+        },
+        "pfz-07-errors-and-testing/writing-tests": {
+          "body": "99d8b4dde4f01427cb39a9cc50aea1ab11b0f448f97e03ea0cb6880e46a52423",
+          "estimated_minutes": 40,
+          "gated": false,
+          "is_published": true,
+          "title": "Writing Tests"
+        },
+        "pfz-08-objects-and-classes/check": {
+          "body": "d0768c256e28daeabbc8a9e4f39675e8b0ec6ad3617b5538ce24ce27f3397fae",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 8"
+        },
+        "pfz-08-objects-and-classes/classes-and-methods": {
+          "body": "166d7c5a2983bc51e7e1e72c5243294f707adaaa73d63902cbddb59d2b541c45",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Classes and Methods"
+        },
+        "pfz-08-objects-and-classes/inheritance": {
+          "body": "ac2c0308ceea6bbdbe5916aeeb5eaabb0f5d53dd8b9dedecdcf80bc9824e9da7",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Inheritance"
+        },
+        "pfz-08-objects-and-classes/properties": {
+          "body": "8d2993f7c52324bc2a7924202fda08b2424da8feed93004d21561e63e52b9685",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Properties"
+        },
+        "pfz-08-objects-and-classes/special-methods": {
+          "body": "a486f2266e2528d1f3f45f419812ed4c0d12f01a8b3ebc4c9b4dd5472815ac12",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Special Methods"
+        },
+        "pfz-09-standard-library/check": {
+          "body": "f6a60e6dfe56592665022d7d32c1954badf92fc6f40135b2c1cc5ea536091fbb",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 9"
+        },
+        "pfz-09-standard-library/collections": {
+          "body": "249ca66be4a56826d3f2b2118736d4d6606adc69f6c67ddf866bb546fc29ac05",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "collections"
+        },
+        "pfz-09-standard-library/datetime-and-json": {
+          "body": "bdb27860ec71b2518ca5d9618f7c6a5ed5d8f3156178480e9d75b8985ee8bf27",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "datetime and json"
+        },
+        "pfz-09-standard-library/imports-and-packages": {
+          "body": "d45b76a3c55ab331851643dd42f1bffe60739a4a53f9dc3513f586ecc4987140",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Imports and Packages"
+        },
+        "pfz-09-standard-library/itertools-and-math": {
+          "body": "df2f00e5d2994eb9750e093554bc24f8207eab422f0d6ba0e0a6018ac1f26a29",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "itertools and math"
+        },
+        "pfz-10-numpy/aggregation": {
+          "body": "48a820dc03b32697beeb6bfb5af929cce57bfe86ec06911ca616e50be4fc916d",
+          "estimated_minutes": 25,
+          "gated": false,
+          "is_published": true,
+          "title": "Aggregation"
+        },
+        "pfz-10-numpy/arrays-and-dtypes": {
+          "body": "6ee8504319129bd1630ba6d7973982cec7e02b1831e1e02afb960b0f10de1be8",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Arrays and dtypes"
+        },
+        "pfz-10-numpy/broadcasting": {
+          "body": "d79e46ce1408b512e3f24ccd48a67ce72786631e9c8dc8c426f8942940597fbd",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Broadcasting"
+        },
+        "pfz-10-numpy/check": {
+          "body": "6da256dcc43170300f0c40b73b8047e48ceabce72b188fa272baf2a37dcc40ba",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 10"
+        },
+        "pfz-10-numpy/vectorised-arithmetic-and-masks": {
+          "body": "c63aa6d806a59dcfc20ed2b917fcb9cba64403dd78244d560dce2e97de0da4fa",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Vectorised Arithmetic and Masks"
+        },
+        "pfz-11-pandas/check": {
+          "body": "94b5f4de4d69feeeccc01269d8bb0aef1c5a945d100e4a6e798ad2ac8581ed66",
+          "estimated_minutes": 60,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Module 11"
+        },
+        "pfz-11-pandas/cleaning-data": {
+          "body": "b1d50207160b47f03cdaec52087d34881b53af21ec13f216ac1b57ce3ee2dee5",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "Cleaning Data"
+        },
+        "pfz-11-pandas/groupby-and-merge": {
+          "body": "6ff4426d0145178e419a60732c374eda6233cfcfeba81df5f82c74c7aa259a21",
+          "estimated_minutes": 35,
+          "gated": false,
+          "is_published": true,
+          "title": "groupby and merge"
+        },
+        "pfz-11-pandas/read-and-inspect": {
+          "body": "a1672b1ae57aefca1aa15295acfdb8f4a03ae3e324a77f8b34b1f17a2f42550f",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Read and Inspect"
+        },
+        "pfz-11-pandas/select-and-filter": {
+          "body": "43b1ffbaa1acb2947576d8abb2535886d6806136a3f60493f6c85f1cfad44064",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Select and Filter"
+        },
+        "pfz-12-project-connect-four/check": {
+          "body": "a21351119b5d207d38f5bd3aaa9e107f04ca58497982f716b4659505037daf95",
+          "estimated_minutes": 40,
+          "gated": false,
+          "is_published": true,
+          "title": "Check \u2014 Game Helpers"
+        },
+        "pfz-12-project-connect-four/rule-based-agent": {
+          "body": "b687aa8f29da84f1706e28a60b9afc9c299aa946dab5c391e50e10aaa9cf4d97",
+          "estimated_minutes": 40,
+          "gated": false,
+          "is_published": true,
+          "title": "A Rule-Based Agent"
+        },
+        "pfz-12-project-connect-four/search": {
+          "body": "add9c4f2c5474fa32f52cdf9186f7ce7bde5d9f418d8fd8655299cedd2e6216d",
+          "estimated_minutes": 40,
+          "gated": false,
+          "is_published": true,
+          "title": "Looking Ahead: Search"
+        },
+        "pfz-12-project-connect-four/testing-the-agent": {
+          "body": "58e48b89c108736a34ee9299621929db3af4fc6a2e818a9c637c26ffee1ab257",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "Testing the Agent"
+        },
+        "pfz-12-project-connect-four/the-game": {
+          "body": "0b7f2a9352d85b43f394405ee9f12bbf3822240911f514fa6dde9bad990684c8",
+          "estimated_minutes": 30,
+          "gated": false,
+          "is_published": true,
+          "title": "The Game"
+        }
+      },
+      "module_order": [
+        "pfz-01-first-steps",
+        "pfz-02-decisions-and-loops",
+        "pfz-03-functions",
+        "pfz-04-lists-and-tuples",
+        "pfz-05-dicts-and-sets",
+        "pfz-06-text-and-files",
+        "pfz-07-errors-and-testing",
+        "pfz-08-objects-and-classes",
+        "pfz-09-standard-library",
+        "pfz-10-numpy",
+        "pfz-11-pandas",
+        "pfz-12-project-connect-four"
+      ],
+      "modules": {
+        "pfz-01-first-steps": {
+          "icon": "rocket",
+          "lessons": [
+            "running-python",
+            "variables-and-numbers",
+            "booleans",
+            "strings-and-f-strings",
+            "check"
+          ],
+          "summary": "Run Python, store values in variables, compute with numbers and booleans, and build text with strings and f-strings.",
+          "title": "Module 1 \u2014 First Steps"
+        },
+        "pfz-02-decisions-and-loops": {
+          "icon": "git-branch",
+          "lessons": [
+            "if-elif-else",
+            "for-and-range",
+            "while-loops",
+            "break-and-continue",
+            "check"
+          ],
+          "summary": "Choose a path with if/elif/else, repeat with for and while, and steer a loop with break and continue.",
+          "title": "Module 2 \u2014 Decisions and Loops"
+        },
+        "pfz-03-functions": {
+          "icon": "box",
+          "lessons": [
+            "parameters-and-defaults",
+            "return-values",
+            "scope",
+            "raising-errors-and-lambda",
+            "check"
+          ],
+          "summary": "Package code in functions: parameters and defaults, return values, scope, raising errors, and lambda.",
+          "title": "Module 3 \u2014 Functions"
+        },
+        "pfz-04-lists-and-tuples": {
+          "icon": "list",
+          "lessons": [
+            "indexing-and-slicing",
+            "methods-and-mutability",
+            "comprehensions",
+            "sorting-enumerate-zip",
+            "check"
+          ],
+          "summary": "Index and slice sequences, mutate lists safely, write comprehensions, and sort with key, enumerate and zip.",
+          "title": "Module 4 \u2014 Lists and Tuples"
+        },
+        "pfz-05-dicts-and-sets": {
+          "icon": "database",
+          "lessons": [
+            "dict-basics",
+            "counting-and-grouping",
+            "nested-data",
+            "sets",
+            "check"
+          ],
+          "summary": "Look values up by key, count and group with dictionaries, walk nested data, and use sets for membership.",
+          "title": "Module 5 \u2014 Dictionaries and Sets"
+        },
+        "pfz-06-text-and-files": {
+          "icon": "text",
+          "lessons": [
+            "string-methods",
+            "parsing-text",
+            "reading-and-writing-files",
+            "csv-files",
+            "check"
+          ],
+          "summary": "Clean and parse text with string methods, then read and write text files and CSV.",
+          "title": "Module 6 \u2014 Text and Files"
+        },
+        "pfz-07-errors-and-testing": {
+          "icon": "scan",
+          "lessons": [
+            "exceptions",
+            "reading-a-traceback",
+            "writing-tests",
+            "check"
+          ],
+          "summary": "Handle exceptions, read a traceback to find a bug, and write tests that catch broken code.",
+          "title": "Module 7 \u2014 Errors, Debugging and Testing"
+        },
+        "pfz-08-objects-and-classes": {
+          "icon": "layers",
+          "lessons": [
+            "classes-and-methods",
+            "special-methods",
+            "properties",
+            "inheritance",
+            "check"
+          ],
+          "summary": "Define classes with methods, give them readable and comparable forms, guard state with properties, and extend them by inheritance.",
+          "title": "Module 8 \u2014 Objects and Classes"
+        },
+        "pfz-09-standard-library": {
+          "icon": "sitemap",
+          "lessons": [
+            "imports-and-packages",
+            "collections",
+            "itertools-and-math",
+            "datetime-and-json",
+            "check"
+          ],
+          "summary": "Import modules and organise a package, then use collections, itertools, math, datetime and json.",
+          "title": "Module 9 \u2014 Modules and the Standard Library"
+        },
+        "pfz-10-numpy": {
+          "icon": "table",
+          "lessons": [
+            "arrays-and-dtypes",
+            "vectorised-arithmetic-and-masks",
+            "broadcasting",
+            "aggregation",
+            "check"
+          ],
+          "summary": "Work with arrays: dtypes, vectorised arithmetic and masks, broadcasting, and aggregation along axes.",
+          "title": "Module 10 \u2014 NumPy"
+        },
+        "pfz-11-pandas": {
+          "icon": "chart",
+          "lessons": [
+            "read-and-inspect",
+            "select-and-filter",
+            "cleaning-data",
+            "groupby-and-merge",
+            "check"
+          ],
+          "summary": "Load and inspect tables, select and filter rows, clean messy data, and summarise with groupby and merge.",
+          "title": "Module 11 \u2014 pandas"
+        },
+        "pfz-12-project-connect-four": {
+          "icon": "trophy",
+          "lessons": [
+            "the-game",
+            "rule-based-agent",
+            "testing-the-agent",
+            "search",
+            "check"
+          ],
+          "summary": "Program a Connect Four player: model the game, write a rule-based agent, test it, add search, and submit it to the class tournament.",
+          "title": "Module 12 \u2014 Project: Connect Four"
+        }
+      }
+    }
+  }
+}

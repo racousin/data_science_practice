@@ -477,8 +477,10 @@ def build(correction: bool) -> list[dict]:
         " `errors=\"coerce\"`, combinées par `fillna`). Ajoutez ensuite"
         " `duree_sejour`, la durée en jours (`.dt.days`).",
         "",
-        "N'utilisez pas `format=\"mixed\", dayfirst=True` : sur ce fichier, il"
-        " inverse silencieusement le jour et le mois de nombreuses dates ISO.",
+        "Évitez `format=\"mixed\"` : sans `dayfirst=True`, il lit `03/02/2025`"
+        " comme le 2 mars et inverse en silence le jour et le mois de 66 dates ;"
+        " avec, il accepte sans rien vérifier toute autre écriture. Une passe"
+        " par format explicite transforme une valeur inattendue en `NaT`.",
     ))
     add(ex(
         ['sejours["date_entree"] = ...', 'sejours["date_sortie"] = ...',

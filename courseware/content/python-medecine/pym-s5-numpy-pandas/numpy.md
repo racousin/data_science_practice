@@ -38,6 +38,19 @@ boucle est faite en C, à l'intérieur de NumPy.
 
 ---
 
+## À vous : des mmHg aux kPa
+
+Écrivez la fonction `pas_en_kpa(pas)` : elle reçoit un tableau NumPy de
+pressions systoliques en mmHg et **renvoie** le tableau des mêmes pressions
+en kPa (1 mmHg = 0,133322 kPa). Sans boucle ni compréhension de liste : une
+seule opération sur le tableau. Exemple : `pas_en_kpa(np.array([128, 151]))`
+renvoie `array([17.065216, 20.131622])`.
+
+```mlarena:exercise id={{pym-s5-exercices}} key=pas-en-kpa
+```
+
+---
+
 ## Créer un tableau, connaître sa forme
 
 `np.array` part d'une liste (ou d'une liste de listes pour deux dimensions).
@@ -91,7 +104,7 @@ agissent élément par élément. Les **agrégations** résument un tableau :
 
 ```python
 pas.mean(), pas.std(), pas.min(), pas.max(), np.median(pas)
-mesures.mean(axis=0)     # array([132. , 74.67]) — une moyenne par colonne
+mesures.mean(axis=0)     # array([132.        ,  74.66666667]) — une par colonne
 mesures.mean(axis=1)     # une moyenne par ligne (par patient)
 ```
 
@@ -107,6 +120,18 @@ $$
 poids = np.array([72, 95, 58]); taille_m = np.array([1.78, 1.70, 1.62])
 imc = poids / taille_m ** 2
 imc.round(2)                         # array([22.72, 32.87, 22.1 ])
+```
+
+---
+
+## À vous : résumer un tableau
+
+Écrivez `resume_pas(pas)`, qui reçoit un tableau de pressions systoliques et
+renvoie le tuple `(moyenne, ecart_type, maximum)`, calculé avec les méthodes
+du tableau (`.std()` sans argument). Exemple :
+`resume_pas(np.array([120, 140]))` renvoie `(130.0, 10.0, 140)`.
+
+```mlarena:exercise id={{pym-s5-exercices}} key=resume-pas
 ```
 
 ---

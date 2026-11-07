@@ -102,6 +102,21 @@ lecture seule : pratique pour une valeur calculée comme un âge ou un IMC.
 
 ---
 
+## À vous : une saturation protégée
+
+La saturation en oxygène (SpO₂) est un pourcentage, entre 0 et 100. Écrivez
+une classe `Saturation` dont le constructeur reçoit `valeur`, avec une
+propriété `valeur` : l'accesseur renvoie l'attribut interne `_valeur`, le
+setter lève `ValueError` si la valeur n'est pas entre 0 et 100 (bornes
+comprises), sinon la range dans `_valeur`. Le constructeur passe lui aussi
+par le setter : `Saturation(120)` lève `ValueError`, et après
+`s = Saturation(97)`, `s.valeur = 105` est refusé.
+
+```mlarena:exercise id={{pym-s4-exercices}} key=saturation-propriete
+```
+
+---
+
 ## Méthodes spéciales : `__str__` et `__repr__`
 
 Par défaut, `print(m)` affiche `<__main__.Mesure object at 0x1101db700>`. Les méthodes
@@ -141,6 +156,28 @@ Python traduit chaque opérateur en appel de méthode :
 
 Le OU binaire `a | b` appelle de même `a.__or__(b)`. Sans `__eq__`, `==` compare les identifiants comme `is` : deux mesures identiques ne
 sont pas « égales ».
+
+---
+
+## À vous : égalité et identité
+
+Cette classe ne définit pas `__eq__`. **Sans exécuter de code**, qu'affiche
+le `print` ?
+
+```python
+class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+t1 = Temperature(38.5)
+t2 = Temperature(38.5)
+t3 = t1
+t3.celsius = 39.2
+print(t1 == t2, t1 is t3, t1.celsius, t2.celsius)
+```
+
+```mlarena:exercise id={{pym-s4-exercices}} key=lire-egalite-identite
+```
 
 ---
 

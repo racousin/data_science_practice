@@ -141,15 +141,82 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+# An in-lesson exercise names its exercise_v1 package, not a server id:
+#     ```mlarena:exercise id={{pfz-01-first-steps}} key=c-to-f
+# The id is the package's entry in competitions/.mlarena-state.json for the
+# base URL (written by `build_competitions.py build`), so one lesson file
+# publishes to any platform. `pull_mlarena.py` writes the reference back.
+EXERCISE_REF_RE = re.compile(r"^(```mlarena:exercise id=)\{\{([a-z0-9-]+)\}\}", re.M)
+EXERCISE_ID_RE = re.compile(r"^(```mlarena:exercise id=)(\d+)(?=\s)", re.M)
+COMPETITIONS_STATE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                  "competitions", ".mlarena-state.json")
+_exercise_ids: dict[str, int] | None = None
+
+
+def set_exercise_refs(base_url: str) -> dict[str, int]:
+    """Load package -> challenge id for `base_url`. Called once by each entry
+    point before any lesson body is read."""
+    global _exercise_ids
+    ids: dict[str, int] = {}
+    if os.path.isfile(COMPETITIONS_STATE):
+        with open(COMPETITIONS_STATE, encoding="utf-8") as fh:
+            entry = json.load(fh).get(base_url) or {}
+        ids = {pkg: c["id"] for pkg, c in (entry.get("competitions") or {}).items()}
+    _exercise_ids = ids
+    return ids
+
+
+def builder_links(base_url: str) -> dict[str, set[int]]:
+    """module slug -> the challenge ids `build_competitions.py attach` links to it
+    on `base_url` (its packages' `module_slug`). Those links belong to the builder,
+    not to course.yaml, so the drift check leaves them out unless course.yaml
+    declares them as well."""
+    if not os.path.isfile(COMPETITIONS_STATE):
+        return {}
+    with open(COMPETITIONS_STATE, encoding="utf-8") as fh:
+        entry = json.load(fh).get(base_url) or {}
+    owned: dict[str, set[int]] = {}
+    for c in (entry.get("competitions") or {}).values():
+        if c.get("module_slug"):
+            owned.setdefault(c["module_slug"], set()).add(c["id"])
+    return owned
+
+
+def resolve_exercise_refs(body: str, where: str) -> str:
+    if not EXERCISE_REF_RE.search(body):
+        return body
+    if _exercise_ids is None:
+        raise RuntimeError("set_exercise_refs(base_url) was not called")
+
+    def sub(match: re.Match) -> str:
+        pkg = match.group(2)
+        if pkg not in _exercise_ids:
+            raise SystemExit(f"{where}: exercise package {pkg!r} has no challenge id for this "
+                             f"platform — run `build_competitions.py build --course <course> "
+                             f"--only {pkg}` first")
+        return f"{match.group(1)}{_exercise_ids[pkg]}"
+    return EXERCISE_REF_RE.sub(sub, body)
+
+
+def unresolve_exercise_refs(body: str) -> str:
+    """The inverse, for a body read from the server."""
+    if _exercise_ids is None:
+        raise RuntimeError("set_exercise_refs(base_url) was not called")
+    by_id = {cid: pkg for pkg, cid in _exercise_ids.items()}
+    return EXERCISE_ID_RE.sub(
+        lambda m: f"{m.group(1)}{{{{{by_id[int(m.group(2))]}}}}}" if int(m.group(2)) in by_id
+        else m.group(0), body)
+
+
 def read_body(base: str, lesson: dict) -> str:
     if lesson.get("file"):
         path = os.path.join(base, lesson["file"])
         if not os.path.isfile(path):
             raise SystemExit(f"lesson file not found: {path}")
         with open(path, encoding="utf-8") as fh:
-            return fh.read()
+            return resolve_exercise_refs(fh.read(), path)
     if "body_md" in lesson:
-        return lesson["body_md"]
+        return resolve_exercise_refs(lesson["body_md"], lesson.get("title", "body_md"))
     raise SystemExit(f"lesson {lesson.get('title')!r} has neither 'file' nor 'body_md'")
 
 
@@ -495,6 +562,7 @@ def main() -> int:
         )
 
     base = os.path.abspath(args.course_dir)
+    set_exercise_refs(args.base_url)
     manifest = load_manifest(base)
     course_spec = dict(manifest.get("course") or {})
     modules = manifest.get("modules") or []

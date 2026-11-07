@@ -49,6 +49,22 @@ On peut aussi concaténer (`+`) et répéter (`*`) : `[0] * 3` donne `[0, 0, 0]`
 
 ---
 
+## À vous : une tranche et un indice
+
+**Sans exécuter de code**, qu'affiche ce programme ? Écrivez la sortie telle
+que `print` l'afficherait. Les exercices d'entraînement des leçons ne comptent
+pas dans la note de la séance.
+
+```python
+glycemies = [0.92, 1.05, 1.31, 0.88, 2.10]
+print(glycemies[1:3], glycemies[0])
+```
+
+```mlarena:exercise id={{pym-s3-exercices}} key=tranche-glycemies
+```
+
+---
+
 ## Parcourir une liste
 
 `for` donne les éléments un à un ; `enumerate` donne aussi leur position ; `zip` parcourt deux listes en parallèle.
@@ -114,6 +130,18 @@ hyper = [g for g in glycemies if g >= 1.26]
 
 <!-- notes: 1 g/L de glucose = 5,551 mmol/L (masse molaire 180,16 g/mol).
 Ce sont des exemples pédagogiques, pas un outil de décision clinique. -->
+
+---
+
+## À vous : filtrer avec une compréhension
+
+Écrivez `hyperglycemies(valeurs, seuil=1.26)`, qui renvoie en une ligne la
+liste des valeurs **supérieures ou égales** au seuil, dans l'ordre d'origine.
+Exemple : `hyperglycemies([0.92, 1.31, 2.10])` vaut `[1.31, 2.1]`, et
+`hyperglycemies([0.92, 1.31], seuil=0.9)` vaut `[0.92, 1.31]`.
+
+```mlarena:exercise id={{pym-s3-exercices}} key=hyperglycemies
+```
 
 ---
 

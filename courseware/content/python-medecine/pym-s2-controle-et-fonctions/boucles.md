@@ -44,6 +44,20 @@ moyenne = somme / len(temperatures)   # ≈ 37.84 ; nb_fievre vaut 2
 
 ---
 
+## À vous : compter les tachycardies
+
+Écrivez `nb_tachycardies(frequences)`, qui reçoit une suite de fréquences
+cardiaques (bpm) entre crochets et renvoie le nombre de mesures
+**strictement** supérieures à 100 : un compteur initialisé avant la boucle,
+renvoyé avec `return` après la boucle. Exemple :
+`nb_tachycardies([72, 110, 98, 125, 101])` vaut `3` ; une suite vide `[]`
+donne `0`.
+
+```mlarena:exercise id={{pym-s2-exercices}} key=nb-tachycardies
+```
+
+---
+
 ## range : répéter un nombre de fois
 
 `range(debut, fin, pas)` produit des entiers de `debut` inclus à `fin`
@@ -83,6 +97,25 @@ print(heures, concentration)          # 30 2.5
 
 Si rien ne modifie la condition dans le bloc, la boucle ne s'arrête jamais :
 dans Colab, il faut alors interrompre l'exécution (bouton ■).
+
+---
+
+## À vous : tracer un while
+
+**Sans exécuter de code**, qu'affiche ce programme ? Tracez les tours à la
+main : valeur de `dose` et de `k` après chaque tour.
+
+```python
+k = 0
+dose = 100
+while dose > 30:
+    dose = dose - 25
+    k += 1
+print(k, dose)
+```
+
+```mlarena:exercise id={{pym-s2-exercices}} key=lire-while
+```
 
 ---
 

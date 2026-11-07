@@ -1,4 +1,74 @@
 {
+  "http://localhost:4999": {
+    "competitions": {
+      "pfz-01-first-steps": {
+        "id": 294,
+        "label": "Module 1 check \u2014 validated at 70 %",
+        "module_slug": "pfz-01-first-steps",
+        "name": "Python from Zero \u2014 Module 1 exercises"
+      },
+      "pfz-02-decisions-and-loops": {
+        "id": 295,
+        "label": "Module 2 check \u2014 validated at 70 %",
+        "module_slug": "pfz-02-decisions-and-loops",
+        "name": "Python from Zero \u2014 Module 2 exercises"
+      },
+      "pfz-03-functions": {
+        "id": 296,
+        "label": "Module 3 check \u2014 validated at 70 %",
+        "module_slug": "pfz-03-functions",
+        "name": "Python from Zero \u2014 Module 3 exercises"
+      },
+      "pfz-04-lists-and-tuples": {
+        "id": 297,
+        "label": "Module 4 check \u2014 validated at 70 %",
+        "module_slug": "pfz-04-lists-and-tuples",
+        "name": "Python from Zero \u2014 Module 4 exercises"
+      },
+      "pfz-05-dicts-and-sets": {
+        "id": 298,
+        "label": "Module 5 check \u2014 validated at 70 %",
+        "module_slug": "pfz-05-dicts-and-sets",
+        "name": "Python from Zero \u2014 Module 5 exercises"
+      },
+      "pfz-06-text-and-files": {
+        "id": 299,
+        "label": "Module 6 check \u2014 validated at 70 %",
+        "module_slug": "pfz-06-text-and-files",
+        "name": "Python from Zero \u2014 Module 6 exercises"
+      },
+      "pfz-07-errors-and-testing": {
+        "id": 300,
+        "label": "Module 7 check \u2014 validated at 70 %",
+        "module_slug": "pfz-07-errors-and-testing",
+        "name": "Python from Zero \u2014 Module 7 exercises"
+      },
+      "pfz-08-objects-and-classes": {
+        "id": 301,
+        "label": "Module 8 check \u2014 validated at 70 %",
+        "module_slug": "pfz-08-objects-and-classes",
+        "name": "Python from Zero \u2014 Module 8 exercises"
+      },
+      "pfz-09-standard-library": {
+        "id": 302,
+        "label": "Module 9 check \u2014 validated at 70 %",
+        "module_slug": "pfz-09-standard-library",
+        "name": "Python from Zero \u2014 Module 9 exercises"
+      },
+      "pfz-10-numpy": {
+        "id": 303,
+        "label": "Module 10 check \u2014 validated at 70 %",
+        "module_slug": "pfz-10-numpy",
+        "name": "Python from Zero \u2014 Module 10 exercises"
+      },
+      "pfz-11-pandas": {
+        "id": 304,
+        "label": "Module 11 check \u2014 validated at 70 %",
+        "module_slug": "pfz-11-pandas",
+        "name": "Python from Zero \u2014 Module 11 exercises"
+      }
+    }
+  },
   "https://ml-arena.com": {
     "competitions": {
       "mlp-project-ds-harness": {
@@ -30,6 +100,126 @@
         "label": "Arithmetic GPT \u2014 teach a fixed tiny GPT to multiply 4-digit numbers: design the chain of thought it trains on",
         "module_slug": "s8-nlp-2",
         "name": "MLP S8 \u2014 Arithmetic GPT"
+      },
+      "pfz-01-first-steps": {
+        "id": 205,
+        "label": "Module 1 check \u2014 validated at 70 %",
+        "module_slug": "pfz-01-first-steps",
+        "name": "Python from Zero \u2014 Module 1 exercises"
+      },
+      "pfz-02-decisions-and-loops": {
+        "id": 206,
+        "label": "Module 2 check \u2014 validated at 70 %",
+        "module_slug": "pfz-02-decisions-and-loops",
+        "name": "Python from Zero \u2014 Module 2 exercises"
+      },
+      "pfz-03-functions": {
+        "id": 207,
+        "label": "Module 3 check \u2014 validated at 70 %",
+        "module_slug": "pfz-03-functions",
+        "name": "Python from Zero \u2014 Module 3 exercises"
+      },
+      "pfz-04-lists-and-tuples": {
+        "id": 208,
+        "label": "Module 4 check \u2014 validated at 70 %",
+        "module_slug": "pfz-04-lists-and-tuples",
+        "name": "Python from Zero \u2014 Module 4 exercises"
+      },
+      "pfz-05-dicts-and-sets": {
+        "id": 209,
+        "label": "Module 5 check \u2014 validated at 70 %",
+        "module_slug": "pfz-05-dicts-and-sets",
+        "name": "Python from Zero \u2014 Module 5 exercises"
+      },
+      "pfz-06-text-and-files": {
+        "id": 210,
+        "label": "Module 6 check \u2014 validated at 70 %",
+        "module_slug": "pfz-06-text-and-files",
+        "name": "Python from Zero \u2014 Module 6 exercises"
+      },
+      "pfz-07-errors-and-testing": {
+        "id": 211,
+        "label": "Module 7 check \u2014 validated at 70 %",
+        "module_slug": "pfz-07-errors-and-testing",
+        "name": "Python from Zero \u2014 Module 7 exercises"
+      },
+      "pfz-08-objects-and-classes": {
+        "id": 213,
+        "label": "Module 8 check \u2014 validated at 70 %",
+        "module_slug": "pfz-08-objects-and-classes",
+        "name": "Python from Zero \u2014 Module 8 exercises"
+      },
+      "pfz-09-standard-library": {
+        "id": 214,
+        "label": "Module 9 check \u2014 validated at 70 %",
+        "module_slug": "pfz-09-standard-library",
+        "name": "Python from Zero \u2014 Module 9 exercises"
+      },
+      "pfz-10-numpy": {
+        "id": 215,
+        "label": "Module 10 check \u2014 validated at 70 %",
+        "module_slug": "pfz-10-numpy",
+        "name": "Python from Zero \u2014 Module 10 exercises"
+      },
+      "pfz-11-pandas": {
+        "id": 216,
+        "label": "Module 11 check \u2014 validated at 70 %",
+        "module_slug": "pfz-11-pandas",
+        "name": "Python from Zero \u2014 Module 11 exercises"
+      },
+      "pfz-12-project-connect-four": {
+        "id": 217,
+        "label": "Module 12 check \u2014 validated at 70 %",
+        "module_slug": "pfz-12-project-connect-four",
+        "name": "Python from Zero \u2014 Module 12 exercises"
+      },
+      "pym-s1-exercices": {
+        "id": 218,
+        "label": "S\u00e9ance 1 \u2014 valid\u00e9e \u00e0 70 %",
+        "module_slug": "pym-s1-premiers-pas",
+        "name": "Python pour la m\u00e9decine \u2014 S\u00e9ance 1, exercices"
+      },
+      "pym-s2-exercices": {
+        "id": 219,
+        "label": "S\u00e9ance 2 \u2014 valid\u00e9e \u00e0 70 %",
+        "module_slug": "pym-s2-controle-et-fonctions",
+        "name": "Python pour la m\u00e9decine \u2014 S\u00e9ance 2, exercices"
+      },
+      "pym-s3-exercices": {
+        "id": 220,
+        "label": "S\u00e9ance 3 \u2014 valid\u00e9e \u00e0 70 %",
+        "module_slug": "pym-s3-structures-de-donnees",
+        "name": "Python pour la m\u00e9decine \u2014 S\u00e9ance 3, exercices"
+      },
+      "pym-s4-exercices": {
+        "id": 221,
+        "label": "S\u00e9ance 4 \u2014 valid\u00e9e \u00e0 70 %",
+        "module_slug": "pym-s4-objets-et-modules",
+        "name": "Python pour la m\u00e9decine \u2014 S\u00e9ance 4, exercices"
+      },
+      "pym-s5-exercices": {
+        "id": 222,
+        "label": "S\u00e9ance 5 \u2014 valid\u00e9e \u00e0 70 %",
+        "module_slug": "pym-s5-numpy-pandas",
+        "name": "Python pour la m\u00e9decine \u2014 S\u00e9ance 5, exercices"
+      },
+      "pym-s6-exercices": {
+        "id": 223,
+        "label": "S\u00e9ance 6 \u2014 valid\u00e9e \u00e0 70 %",
+        "module_slug": "pym-s6-visualisation-analyse",
+        "name": "Python pour la m\u00e9decine \u2014 S\u00e9ance 6, exercices"
+      },
+      "pym-s7-exercices": {
+        "id": 224,
+        "label": "S\u00e9ance 7 \u2014 valid\u00e9e \u00e0 70 %",
+        "module_slug": "pym-s7-code-de-qualite",
+        "name": "Python pour la m\u00e9decine \u2014 S\u00e9ance 7, exercices"
+      },
+      "pym-s8-exercices": {
+        "id": 225,
+        "label": "S\u00e9ance 8 \u2014 valid\u00e9e \u00e0 70 %",
+        "module_slug": "pym-s8-projet-puissance-4",
+        "name": "Python pour la m\u00e9decine \u2014 S\u00e9ance 8, exercices"
       },
       "s2-bank-marketing": {
         "id": 184,

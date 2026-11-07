@@ -102,6 +102,24 @@ class Patient:
 
 ---
 
+## À vous : une classe `Temperature`
+
+Écrivez une classe `Temperature` dont le constructeur reçoit `celsius` et le
+range dans l'attribut `self.celsius`, avec deux méthodes :
+
+- `fahrenheit()` renvoie la température en degrés Fahrenheit
+  (°F = °C × 9 / 5 + 32) ;
+- `est_fievre()` renvoie `True` à partir de 38,0 °C, `False` sinon.
+
+Exemple : `Temperature(38.6).fahrenheit()` vaut `101.48` et
+`Temperature(37.0).est_fievre()` vaut `False`. Cet exercice d'entraînement ne
+compte pas dans la note.
+
+```mlarena:exercise id={{pym-s4-exercices}} key=classe-temperature
+```
+
+---
+
 ## Attributs de classe
 
 Un attribut défini directement dans le corps de la classe est **partagé** par toutes
@@ -120,6 +138,32 @@ print(p1.hopital, p2.hopital)        # CHU de Lille CHU de Lille
 
 Attention : `p1.hopital = "Clinique X"` ne modifie pas la classe, il crée un attribut
 d'instance propre à `p1` qui masque celui de la classe.
+
+---
+
+## À vous : attribut de classe ou d'instance ?
+
+Un service compte ses lits avec un attribut de classe. **Sans exécuter de
+code**, qu'affichent les deux `print` ? Écrivez les deux lignes de sortie.
+
+```python
+class Lit:
+    service = "Cardiologie"
+    nb_lits = 0
+
+    def __init__(self, numero):
+        self.numero = numero
+        Lit.nb_lits += 1
+
+a = Lit(12)
+b = Lit(14)
+b.service = "Réanimation"
+print(a.service, b.service, Lit.service)
+print(Lit.nb_lits, a.nb_lits, b.numero)
+```
+
+```mlarena:exercise id={{pym-s4-exercices}} key=lire-attributs-classe
+```
 
 ---
 

@@ -65,6 +65,7 @@ if _SDK.exists():
 # One definition of "the same body", shared with the publisher's guard and with
 # `pull_mlarena.py`, so no two of the three can drift apart about it.
 from lesson_sync import COURSE_FIELDS, IMAGE_RE, _brief, _loose, normalise  # noqa: E402,F401
+from publish_mlarena import builder_links, set_exercise_refs, unresolve_exercise_refs  # noqa: E402
 
 import mlarena  # noqa: E402
 import yaml  # noqa: E402
@@ -116,10 +117,14 @@ class Finding:
         return f"{self.tag:<8} {self.text}"
 
 
-def structure(manifest: dict, course: dict, modules: list[str] | None) -> list[Finding]:
+def structure(manifest: dict, course: dict, modules: list[str] | None,
+              owned: dict[str, set[int]]) -> list[Finding]:
     """Everything but the lesson bodies: one walk shared by check-sync, which
     prints it, and pull, which applies it. `modules` scopes the walk; the
-    course fields and the module order are only compared on a full run."""
+    course fields and the module order are only compared on a full run.
+    `owned` (`publish_mlarena.builder_links`) names the links that
+    `build_competitions.py attach` makes: they are not course.yaml's, so they
+    are left out of the comparison (and out of what a pull writes back)."""
     found: list[Finding] = []
     live_modules = {m["slug"]: m for m in course["modules"]}
     want_modules = [m["slug"] for m in manifest["modules"]]
@@ -159,7 +164,10 @@ def structure(manifest: dict, course: dict, modules: list[str] | None) -> list[F
                     "META", f"module {mslug} — {field}: repo {_brief(a)!r} vs live {_brief(b)!r}",
                     ("module", mslug, field, b)))
 
-        a, b = declared_links(module), live_links(live_module)
+        a = declared_links(module)
+        in_yaml = {cid for cid, _ in a}
+        b = [l for l in live_links(live_module)
+             if l[0] in in_yaml or l[0] not in owned.get(mslug, set())]
         if a != b:
             found.append(Finding(
                 "LINK", f"{mslug} — challenges\n"
@@ -216,12 +224,14 @@ def main() -> int:
     content = Path(args.content)
     manifest = yaml.safe_load((content / "course.yaml").read_text())
     client = mlarena.connect(token, base_url=args.base_url)
+    # The server holds resolved `id=<cid>`; the repo holds `id={{pkg}}`.
+    set_exercise_refs(args.base_url)
 
     # One request. Carries every module, every lesson id, and the metadata the
     # quick tier compares — unpublished lessons included, for a key that can
     # manage the course.
     course = client.course(manifest["course"]["slug"])
-    problems = structure(manifest, course, args.module)
+    problems = structure(manifest, course, args.module, builder_links(args.base_url))
 
     diffs: list[tuple] = []
     checked = 0
@@ -237,7 +247,8 @@ def main() -> int:
                     continue
                 local = normalise((content / spec["file"]).read_text())
                 remote = client.get_lesson(row["id"])
-                remote = normalise((remote.get("lesson", remote).get("body_md") or ""))
+                remote = normalise(unresolve_exercise_refs(
+                    remote.get("lesson", remote).get("body_md") or ""))
                 checked += 1
                 if local != remote:
                     diffs.append((f"{mslug}/{spec['slug']}", row["id"], local, remote))

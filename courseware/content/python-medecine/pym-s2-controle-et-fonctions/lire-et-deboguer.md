@@ -35,6 +35,23 @@ exécuter pour vérifier, est la meilleure façon de comprendre un code.
 
 ---
 
+## À vous : tracer une boucle
+
+Tracez cette boucle à la main dans un tableau (tour, `h`, `total`), puis
+donnez ce qu'affiche le programme.
+
+```python
+total = 0
+for h in range(2, 5):
+    total = total + h * h
+print(total)
+```
+
+```mlarena:exercise id={{pym-s2-exercices}} key=trace-boucle
+```
+
+---
+
 ## Lire un message d'erreur
 
 ```text
@@ -105,6 +122,18 @@ try:
     dose_mg_kg(-12, 15)
 except ValueError as erreur:
     print("Saisie refusée :", erreur)
+```
+
+---
+
+## À vous : refuser une durée impossible
+
+Écrivez `debit_perfusion(volume_ml, duree_h)`, qui renvoie le débit en mL/h
+arrondi à une décimale : `debit_perfusion(1000, 8)` vaut `125.0`. Une durée
+nulle ou négative est une erreur de saisie : la fonction doit alors lever
+`ValueError` (`raise ValueError("...")`) au lieu de renvoyer un nombre.
+
+```mlarena:exercise id={{pym-s2-exercices}} key=debit-perfusion
 ```
 
 ---

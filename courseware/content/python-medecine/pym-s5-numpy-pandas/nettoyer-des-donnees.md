@@ -10,7 +10,8 @@ message d'erreur. Fil rouge : `sejours_hopital_brut.csv`, 612 séjours
 <!-- notes: 30 minutes. Faire deviner les défauts à la salle à partir de
 value_counts et describe avant de montrer les corrections. Blocage
 fréquent : oublier de réaffecter (df["x"].str.strip() ne modifie pas df).
-Le piège de format="mixed" + dayfirst est réel : le montrer en direct. -->
+Le piège de format="mixed" sans dayfirst est réel (66 dates JJ/MM
+inversées) : le montrer en direct. -->
 
 ---
 
@@ -56,6 +57,20 @@ laisse intactes les valeurs non listées.
 
 ---
 
+## À vous : normaliser des libellés
+
+Écrivez `normaliser_services(services)` : elle reçoit une Series de libellés
+saisis à la main (`"Cardio "`, `"PNEUMO"`, `" neurologie"`…) et renvoie la
+Series des noms canoniques `"Cardiologie"`, `"Pneumologie"`, `"Neurologie"`.
+Retirez les espaces et passez en minuscules avec `.str`, puis appliquez un
+dictionnaire avec `.map` (variantes : `cardio`, `cardiologie`, `pneumo`,
+`pneumologie`, `neuro`, `neurologie`).
+
+```mlarena:exercise id={{pym-s5-exercices}} key=normaliser-services
+```
+
+---
+
 ## Dates
 
 `pd.to_datetime` convertit du texte en dates. Donner le `format` rend la
@@ -68,9 +83,14 @@ fr = pd.to_datetime(sejours["date_entree"], format="%d/%m/%Y", errors="coerce")
 sejours["date_entree"] = iso.fillna(fr)
 ```
 
-Raccourci tentant : `format="mixed", dayfirst=True`. Sur les 600 séjours, il
-inverse jour et mois de 155 dates ISO comme `2025-02-12`, sans erreur ni
-avertissement. Un format explicite par passe est plus sûr.
+Raccourci tentant : `format="mixed"`, qui devine le format date par date.
+Sans `dayfirst=True`, il lit `03/02/2025` comme le 2 mars : sur les 600
+séjours, 66 dates `JJ/MM/AAAA` ont jour et mois inversés, sans erreur ni
+avertissement. Avec `dayfirst=True`, le résultat est juste sur ce fichier
+(les dates ISO restent bien lues), mais rien n'est vérifié : toute autre
+écriture (`12-02-2025`, `20250212`) est acceptée en silence. Un format
+explicite par passe est plus sûr : une valeur inattendue devient `NaT`, et
+`isna().sum()` la signale.
 
 ```python
 sejours["date_sortie"] = pd.to_datetime(sejours["date_sortie"], format="%Y-%m-%d")
@@ -148,6 +168,18 @@ La première ligne modifie une copie intermédiaire puis la jette : `sejours`
 ne change pas (pandas affiche un avertissement, `SettingWithCopyWarning`
 ou `ChainedAssignmentError` selon la version). De même, pour garder un
 sous-tableau que l'on modifiera ensuite : `sous = df[masque].copy()`.
+
+---
+
+## À vous : trouvez l'erreur
+
+La fonction `marquer_obesite(sejours)` ajoute une colonne `imc` puis une
+colonne `obesite`, `True` pour un IMC ≥ 30 (seuil OMS). Elle s'exécute,
+mais `obesite` reste entièrement à `False`. Corrigez la ligne fautive pour
+que la modification atteigne `sejours`.
+
+```mlarena:exercise id={{pym-s5-exercices}} key=marquer-obesite
+```
 
 ---
 

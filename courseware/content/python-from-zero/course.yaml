@@ -1,0 +1,434 @@
+# Python from Zero — 12 modules of about 3 h (docs/plan_python_course.md in the platform repo)
+#
+# Single source of truth for this course: tools/publish_mlarena.py publishes it.
+# English, domain-neutral, for complete beginners. Every module owns one
+# exercise_v1 challenge (competitions/pfz-NN-*/: env.py + config.py), linked to
+# the module at a 70 % pass bar by `build_competitions.py attach`. Lessons embed
+# its practice exercises (points=0) after the concept they practise; the module's
+# last lesson (kind: exercise) embeds the scored check. A directive names its
+# package, ```mlarena:exercise id={{pfz-01-first-steps}} key=c-to-f```, and the
+# publisher writes the challenge id from competitions/.mlarena-state.json.
+# `make exercise-selftest COURSE=python-from-zero` gates every package.
+#
+# Module slugs carry a `pfz-` prefix: the publisher finds an existing module by
+# slug across every module of the account.
+
+course:
+  name: Python from Zero
+  code: PYZERO-2026
+  slug: python-from-zero
+  visibility: public
+  instructor_name: Raphael Cousin
+  start_date: '2026-11-09'
+  end_date: '2027-07-31'
+  description: 'A first course in Python for complete beginners, in twelve modules of about three hours.
+    No programming background is assumed.
+
+
+    You learn the language (values, decisions, loops, functions, lists, dictionaries, text and files,
+    errors and tests, classes, the standard library), then the two libraries every data workflow starts
+    with: NumPy and pandas.
+
+
+    Every module ends with a check you do inside the lesson: you write code under the exercise, press
+    Check, and the platform runs it against hidden tests within a second. A module is validated at 70
+    %. The last module is a project: a Connect Four player that plays the other students'' players on
+    ML-Arena.
+
+    '
+modules:
+- title: Module 1 — First Steps
+  slug: pfz-01-first-steps
+  icon: rocket
+  visibility: unlisted
+  summary: Run Python, store values in variables, compute with numbers and booleans, and build text with
+    strings and f-strings.
+  lessons:
+  - title: Running Python
+    slug: running-python
+    file: pfz-01-first-steps/running-python.md
+    estimated_minutes: 25
+    is_published: true
+  - title: Variables and Numbers
+    slug: variables-and-numbers
+    file: pfz-01-first-steps/variables-and-numbers.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Booleans and Comparisons
+    slug: booleans
+    file: pfz-01-first-steps/booleans.md
+    estimated_minutes: 25
+    is_published: true
+  - title: Strings and f-strings
+    slug: strings-and-f-strings
+    file: pfz-01-first-steps/strings-and-f-strings.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Check — Module 1
+    slug: check
+    file: pfz-01-first-steps/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 2 — Decisions and Loops
+  slug: pfz-02-decisions-and-loops
+  icon: git-branch
+  visibility: unlisted
+  summary: Choose a path with if/elif/else, repeat with for and while, and steer a loop with break and
+    continue.
+  lessons:
+  - title: if, elif, else
+    slug: if-elif-else
+    file: pfz-02-decisions-and-loops/if-elif-else.md
+    estimated_minutes: 35
+    is_published: true
+  - title: for and range
+    slug: for-and-range
+    file: pfz-02-decisions-and-loops/for-and-range.md
+    estimated_minutes: 35
+    is_published: true
+  - title: while Loops
+    slug: while-loops
+    file: pfz-02-decisions-and-loops/while-loops.md
+    estimated_minutes: 25
+    is_published: true
+  - title: break and continue
+    slug: break-and-continue
+    file: pfz-02-decisions-and-loops/break-and-continue.md
+    estimated_minutes: 20
+    is_published: true
+  - title: Check — Module 2
+    slug: check
+    file: pfz-02-decisions-and-loops/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 3 — Functions
+  slug: pfz-03-functions
+  icon: box
+  visibility: unlisted
+  summary: 'Package code in functions: parameters and defaults, return values, scope, raising errors,
+    and lambda.'
+  lessons:
+  - title: Parameters and Defaults
+    slug: parameters-and-defaults
+    file: pfz-03-functions/parameters-and-defaults.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Return Values
+    slug: return-values
+    file: pfz-03-functions/return-values.md
+    estimated_minutes: 25
+    is_published: true
+  - title: Scope
+    slug: scope
+    file: pfz-03-functions/scope.md
+    estimated_minutes: 25
+    is_published: true
+  - title: Raising Errors and lambda
+    slug: raising-errors-and-lambda
+    file: pfz-03-functions/raising-errors-and-lambda.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Check — Module 3
+    slug: check
+    file: pfz-03-functions/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 4 — Lists and Tuples
+  slug: pfz-04-lists-and-tuples
+  icon: list
+  visibility: unlisted
+  summary: Index and slice sequences, mutate lists safely, write comprehensions, and sort with key, enumerate
+    and zip.
+  lessons:
+  - title: Indexing and Slicing
+    slug: indexing-and-slicing
+    file: pfz-04-lists-and-tuples/indexing-and-slicing.md
+    estimated_minutes: 30
+    is_published: true
+  - title: List Methods and Mutability
+    slug: methods-and-mutability
+    file: pfz-04-lists-and-tuples/methods-and-mutability.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Comprehensions
+    slug: comprehensions
+    file: pfz-04-lists-and-tuples/comprehensions.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Sorting, enumerate and zip
+    slug: sorting-enumerate-zip
+    file: pfz-04-lists-and-tuples/sorting-enumerate-zip.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Check — Module 4
+    slug: check
+    file: pfz-04-lists-and-tuples/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 5 — Dictionaries and Sets
+  slug: pfz-05-dicts-and-sets
+  icon: database
+  visibility: unlisted
+  summary: Look values up by key, count and group with dictionaries, walk nested data, and use sets for
+    membership.
+  lessons:
+  - title: Dictionary Basics
+    slug: dict-basics
+    file: pfz-05-dicts-and-sets/dict-basics.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Counting and Grouping
+    slug: counting-and-grouping
+    file: pfz-05-dicts-and-sets/counting-and-grouping.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Nested Data
+    slug: nested-data
+    file: pfz-05-dicts-and-sets/nested-data.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Sets
+    slug: sets
+    file: pfz-05-dicts-and-sets/sets.md
+    estimated_minutes: 25
+    is_published: true
+  - title: Check — Module 5
+    slug: check
+    file: pfz-05-dicts-and-sets/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 6 — Text and Files
+  slug: pfz-06-text-and-files
+  icon: text
+  visibility: unlisted
+  summary: Clean and parse text with string methods, then read and write text files and CSV.
+  lessons:
+  - title: String Methods
+    slug: string-methods
+    file: pfz-06-text-and-files/string-methods.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Parsing Text
+    slug: parsing-text
+    file: pfz-06-text-and-files/parsing-text.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Reading and Writing Files
+    slug: reading-and-writing-files
+    file: pfz-06-text-and-files/reading-and-writing-files.md
+    estimated_minutes: 35
+    is_published: true
+  - title: CSV Files
+    slug: csv-files
+    file: pfz-06-text-and-files/csv-files.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Check — Module 6
+    slug: check
+    file: pfz-06-text-and-files/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 7 — Errors, Debugging and Testing
+  slug: pfz-07-errors-and-testing
+  icon: scan
+  visibility: unlisted
+  summary: Handle exceptions, read a traceback to find a bug, and write tests that catch broken code.
+  lessons:
+  - title: Exceptions
+    slug: exceptions
+    file: pfz-07-errors-and-testing/exceptions.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Reading a Traceback
+    slug: reading-a-traceback
+    file: pfz-07-errors-and-testing/reading-a-traceback.md
+    estimated_minutes: 25
+    is_published: true
+  - title: Writing Tests
+    slug: writing-tests
+    file: pfz-07-errors-and-testing/writing-tests.md
+    estimated_minutes: 40
+    is_published: true
+  - title: Check — Module 7
+    slug: check
+    file: pfz-07-errors-and-testing/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 8 — Objects and Classes
+  slug: pfz-08-objects-and-classes
+  icon: layers
+  visibility: unlisted
+  summary: Define classes with methods, give them readable and comparable forms, guard state with properties,
+    and extend them by inheritance.
+  lessons:
+  - title: Classes and Methods
+    slug: classes-and-methods
+    file: pfz-08-objects-and-classes/classes-and-methods.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Special Methods
+    slug: special-methods
+    file: pfz-08-objects-and-classes/special-methods.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Properties
+    slug: properties
+    file: pfz-08-objects-and-classes/properties.md
+    estimated_minutes: 25
+    is_published: true
+  - title: Inheritance
+    slug: inheritance
+    file: pfz-08-objects-and-classes/inheritance.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Check — Module 8
+    slug: check
+    file: pfz-08-objects-and-classes/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 9 — Modules and the Standard Library
+  slug: pfz-09-standard-library
+  icon: sitemap
+  visibility: unlisted
+  summary: Import modules and organise a package, then use collections, itertools, math, datetime and
+    json.
+  lessons:
+  - title: Imports and Packages
+    slug: imports-and-packages
+    file: pfz-09-standard-library/imports-and-packages.md
+    estimated_minutes: 25
+    is_published: true
+  - title: collections
+    slug: collections
+    file: pfz-09-standard-library/collections.md
+    estimated_minutes: 30
+    is_published: true
+  - title: itertools and math
+    slug: itertools-and-math
+    file: pfz-09-standard-library/itertools-and-math.md
+    estimated_minutes: 30
+    is_published: true
+  - title: datetime and json
+    slug: datetime-and-json
+    file: pfz-09-standard-library/datetime-and-json.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Check — Module 9
+    slug: check
+    file: pfz-09-standard-library/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 10 — NumPy
+  slug: pfz-10-numpy
+  icon: table
+  visibility: unlisted
+  summary: 'Work with arrays: dtypes, vectorised arithmetic and masks, broadcasting, and aggregation along
+    axes.'
+  lessons:
+  - title: Arrays and dtypes
+    slug: arrays-and-dtypes
+    file: pfz-10-numpy/arrays-and-dtypes.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Vectorised Arithmetic and Masks
+    slug: vectorised-arithmetic-and-masks
+    file: pfz-10-numpy/vectorised-arithmetic-and-masks.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Broadcasting
+    slug: broadcasting
+    file: pfz-10-numpy/broadcasting.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Aggregation
+    slug: aggregation
+    file: pfz-10-numpy/aggregation.md
+    estimated_minutes: 25
+    is_published: true
+  - title: Check — Module 10
+    slug: check
+    file: pfz-10-numpy/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: Module 11 — pandas
+  slug: pfz-11-pandas
+  icon: chart
+  visibility: unlisted
+  summary: Load and inspect tables, select and filter rows, clean messy data, and summarise with groupby
+    and merge.
+  lessons:
+  - title: Read and Inspect
+    slug: read-and-inspect
+    file: pfz-11-pandas/read-and-inspect.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Select and Filter
+    slug: select-and-filter
+    file: pfz-11-pandas/select-and-filter.md
+    estimated_minutes: 30
+    is_published: true
+  - title: Cleaning Data
+    slug: cleaning-data
+    file: pfz-11-pandas/cleaning-data.md
+    estimated_minutes: 35
+    is_published: true
+  - title: groupby and merge
+    slug: groupby-and-merge
+    file: pfz-11-pandas/groupby-and-merge.md
+    estimated_minutes: 35
+    is_published: true
+  - title: Check — Module 11
+    slug: check
+    file: pfz-11-pandas/check.md
+    kind: exercise
+    estimated_minutes: 60
+    is_published: true
+- title: 'Module 12 — Project: Connect Four'
+  slug: pfz-12-project-connect-four
+  icon: trophy
+  visibility: unlisted
+  summary: 'Program a Connect Four player: model the game, write a rule-based agent, test it, add search,
+    and submit it to the class tournament.'
+  # The tournament is a copy of challenge 65 (PettingZoo · Connect-Four), so the
+  # class has its own ELO board; the module's exercise set is linked by
+  # `build_competitions.py attach`, not here.
+  competitions:
+  - competition_id: 212
+    label: Connect Four — the course tournament
+  lessons:
+  - title: The Game
+    slug: the-game
+    file: pfz-12-project-connect-four/the-game.md
+    estimated_minutes: 30
+    is_published: true
+  - title: A Rule-Based Agent
+    slug: rule-based-agent
+    file: pfz-12-project-connect-four/rule-based-agent.md
+    estimated_minutes: 40
+    is_published: true
+  - title: Testing the Agent
+    slug: testing-the-agent
+    file: pfz-12-project-connect-four/testing-the-agent.md
+    estimated_minutes: 30
+    is_published: true
+  - title: 'Looking Ahead: Search'
+    slug: search
+    file: pfz-12-project-connect-four/search.md
+    estimated_minutes: 40
+    is_published: true
+  - title: Check — Game Helpers
+    slug: check
+    file: pfz-12-project-connect-four/check.md
+    kind: exercise
+    estimated_minutes: 40
+    is_published: true

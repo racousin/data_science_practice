@@ -35,7 +35,7 @@ b               # 120
 
 ![Réaffecter un entier](assets/pym-s3-structures-de-donnees/entier-immuable.png)
 
-`id(a)` change après `a = a + 10`, `id(b)` non. C'est une copie implicite : l'ancienne valeur reste intacte pour `b`.
+`id(a)` change après `a = a + 10`, `id(b)` non. Rien n'a été copié : `a` désigne un nouvel objet, et l'ancien reste intact pour `b`.
 
 ---
 
@@ -52,6 +52,24 @@ a is b          # True
 ![Deux noms pour une même liste](assets/pym-s3-structures-de-donnees/liste-alias.png)
 
 `append`, `a[0] = ...`, `sort`, `d["cle"] = ...` modifient l'objet lui-même : `id(a)` ne change pas. On parle d'**alias** quand deux noms désignent le même objet mutable.
+
+---
+
+## À vous : deux noms, une liste
+
+**Sans exécuter de code**, qu'affiche la dernière ligne ?
+
+```python
+a = [120, 135]
+b = a
+c = a.copy()
+b.append(128)
+c.append(150)
+print(a)
+```
+
+```mlarena:exercise id={{pym-s3-exercices}} key=alias-liste
+```
 
 ---
 
@@ -87,6 +105,20 @@ Pour une liste qui contient elle-même des listes ou des dictionnaires, `copy()`
 ```python
 import copy
 dossiers_copie = copy.deepcopy(dossiers)
+```
+
+---
+
+## À vous : ajouter sans modifier
+
+Écrivez `avec_mesure(serie, valeur)`, qui renvoie une **nouvelle** liste :
+`serie` suivie de `valeur`. La liste `serie` reçue ne doit pas changer.
+Exemple : après `nouvelle = avec_mesure(tensions, 128)` avec
+`tensions = [120, 135]`, `nouvelle` vaut `[120, 135, 128]` et `tensions` vaut
+toujours `[120, 135]`. Les deux dernières lignes du code de départ font cet
+appel : ne les modifiez pas.
+
+```mlarena:exercise id={{pym-s3-exercices}} key=avec-mesure
 ```
 
 ---

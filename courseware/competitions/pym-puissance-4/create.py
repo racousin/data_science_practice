@@ -32,8 +32,9 @@ SOURCE_ID = 65
 NAME = "Puissance 4 — Python pour la médecine"
 DESCRIPTION = (
     "Puissance 4 sur une grille 6×7 : écrivez en Python un agent qui choisit la "
-    "colonne où lâcher son jeton. Votre agent joue les deux places, en "
-    "alternance, contre les agents des autres participants ; classement ELO."
+    "colonne où lâcher son jeton. Votre agent joue l'une ou l'autre place, "
+    "tirée au sort à chaque partie, contre les agents des autres participants ; "
+    "classement ELO."
 )
 STATE = HERE / "state.json"
 

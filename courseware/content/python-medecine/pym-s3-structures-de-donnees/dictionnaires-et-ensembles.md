@@ -31,6 +31,19 @@ patient.get("taille_cm", 165)    # 165
 
 ---
 
+## À vous : une dose avec `get`
+
+Écrivez `dose_quotidienne(traitements, medicament)`. `traitements` est un
+dictionnaire `{médicament: dose en mg/j}` ; la fonction renvoie la dose du
+médicament, ou `0` s'il n'est pas dans le dictionnaire (sans erreur).
+Exemple : avec `{"metformine": 2000}`, la dose de `"metformine"` vaut `2000`
+et celle de `"insuline"` vaut `0`.
+
+```mlarena:exercise id={{pym-s3-exercices}} key=dose-get
+```
+
+---
+
 ## Ajouter, modifier, supprimer
 
 Un dictionnaire est modifiable. Affecter une clé existante la remplace ; une clé nouvelle l'ajoute.
@@ -127,6 +140,21 @@ symptomes_grippe ^ symptomes_covid   # dans l'un ou l'autre, pas les deux
 ```
 
 Le test `x in ensemble` est très rapide, même sur des milliers d'éléments.
+
+---
+
+## À vous : union et intersection
+
+**Sans exécuter de code**, qu'affiche ce programme ?
+
+```python
+grippe = {"fièvre", "toux", "myalgies"}
+covid = {"fièvre", "toux", "anosmie"}
+print(len(grippe | covid), len(grippe & covid))
+```
+
+```mlarena:exercise id={{pym-s3-exercices}} key=union-symptomes
+```
 
 ---
 

@@ -224,7 +224,7 @@ def test_a_pull_leaves_nothing_it_could_fix():
 
     manifest = yaml.safe_load(MANIFEST)
     course = live_course()
-    findings = structure(manifest, course, None)
+    findings = structure(manifest, course, None, {})
     kinds = {f.fix[0] for f in findings if f.fix}
     assert kinds == {"course", "module", "links", "lesson", "lesson-order",
                      "lesson-add", "lesson-delete"}
@@ -234,7 +234,7 @@ def test_a_pull_leaves_nothing_it_could_fix():
                                key=lambda f: ORDER.index(f.fix[0]))
              if (p := apply(doc, f.fix, manifest))]
     pulled = yaml.safe_load(doc.text())
-    assert [f for f in structure(pulled, course, None) if f.fix] == []
+    assert [f for f in structure(pulled, course, None, {}) if f.fix] == []
     assert stale == ["s1/gamma.md"]
     epsilon = pulled["modules"][0]["lessons"][2]
     assert epsilon == {"title": "Epsilon", "slug": "epsilon", "file": "s1/epsilon.md",
@@ -288,3 +288,17 @@ def test_adopt_is_scoped_and_forgets_a_lesson_deleted_on_both_sides():
     base = adopt(old, live, plan, ["s1"], course_meta=False, module_order=False)
     assert "s1/b" not in base["lessons"]
     assert base["lessons"]["s2/z"] == {"title": "Z"}
+
+
+def test_a_link_the_builder_owns_is_not_course_yaml_drift():
+    """`build_competitions.py attach` links the exercise set (205 here): neither
+    check-sync nor a pull may treat it as a website edit to course.yaml."""
+    from check_sync import structure
+
+    manifest = yaml.safe_load(MANIFEST)
+    course = live_course()
+    links = [f for f in structure(manifest, course, ["s1"], {"s1": {205}})
+             if f.fix and f.fix[0] == "links"]
+    assert [f.fix for f in links] == [("links", "s1", [(190, "Sales")])]
+    links = [f for f in structure(manifest, course, ["s1"], {}) if f.fix and f.fix[0] == "links"]
+    assert [f.fix for f in links] == [("links", "s1", [(190, "Sales"), (205, "New one")])]

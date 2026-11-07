@@ -21,7 +21,7 @@
 # visible sign of a target encoding fitted on the rows it encodes.
 #
 # Memory: the scorer holds up to 100,000 rows x 300 float64 columns. Measured
-# peak RSS is in the package's local test; run it on an engine with
+# peak RSS is in the package's local test; run it on a machine with
 # env_memory_limit >= 3Gi (the 1024Mi default is too small).
 CONFIG = {
     "name": "MLP S2 — DPE Energy Label",
@@ -36,10 +36,10 @@ CONFIG = {
     "metric2": "auc_train",
     "submission_filename": "submission.csv.gz",
     "max_upload_size_bytes": 200 * 1024 * 1024,
-    # jobpod-file-v1-highmem-1: file_v1 on the high-memory pool, env 4Gi. The
-    # default file_v1 engine (12) caps env memory at 1024Mi, and the scorer
-    # peaks at ~1.0 GB on a dense 100k x 250 submission.
-    "engine_id": 27,
+    # The high-memory machine (env 4Gi): the default file_v1 queue caps env
+    # memory at 1024Mi, and the scorer peaks at ~1.0 GB on a dense 100k x 250
+    # submission.
+    "machine": "large",
     # Course bar on module 20: above the benchmark (0.7606) on purpose — that
     # gap is the point, 0.85 takes the documented domain steps (cleaning,
     # one-hot codes: 0.888). The builder accepts a bar above the benchmark

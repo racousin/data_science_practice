@@ -18,9 +18,8 @@ CONFIG = {
     "module_slug": "mlp-project",
     "label": "DS-Harness — build an AI system around a small language model",
     "metric": "score",
-    # The builder still speaks the pre-machine engine_id API: the machine is set
-    # in the creator settings (machine 34), not here.
-    "engine_id": None,
+    # The GPU VM: the small language model needs its GPU.
+    "machine": "gpu-vm-1",
     # The whole job: container start + model load (60 s) + 15 calls x 40 s at most
     # (11 min). The margin keeps the platform deadline out of the way: the only time
     # rules a participant meets are the 60 s load and the 40 s per call.

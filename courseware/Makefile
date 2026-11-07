@@ -28,7 +28,7 @@ SDK_PATH    ?= ../../../mlarena-sdk
 PY_SLIDES   := uv run --quiet --with python-pptx --with pyyaml --with matplotlib python
 PY_PUBLISH  := uv run --quiet --with pyyaml --with requests python
 
-.PHONY: help slides check-slides check-sync pdf publish publish-dry pull pull-dry pull-all \
+.PHONY: exercise-selftest help slides check-slides check-sync pdf publish publish-dry pull pull-dry pull-all \
         harvest clean test-tools \
         competitions competitions-status competitions-publish competitions-attach
 
@@ -200,6 +200,15 @@ competitions-attach:
 	@test -n "$$MLARENA_TEACHER_API_KEY" || { \
 		echo "MLARENA_TEACHER_API_KEY is not set (needs a mlk_teacher_... key)."; exit 1; }
 	MLARENA_SDK_PATH=$(SDK_PATH) $(PY_COMPS) tools/build_competitions.py attach $(COMP_ARGS)
+
+# Every exercise_v1 package of COURSE through the real exercisekit + runner zygote
+# (solution passes, every wrong fails), and its keys embedded once in the lessons.
+#   make exercise-selftest COURSE=python-from-zero [ONLY=pfz-01-first-steps]
+PY_EXERCISE := uv run --quiet --no-project --with pydantic --with requests --with numpy \
+	--with 'pandas<3' --with matplotlib --with seaborn --with pyyaml python
+
+exercise-selftest:
+	$(PY_EXERCISE) tools/exercise_selftest.py --course $(COURSE) $(if $(ONLY),--only $(ONLY))
 
 # The guard's and the competition builder's unit tests — no network. The
 # builder's tests read the SDK checkout only to check its method signatures.

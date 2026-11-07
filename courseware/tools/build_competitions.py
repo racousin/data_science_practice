@@ -70,15 +70,16 @@ Optional config.py keys, applied before the benchmark (settings lock at start):
     simulation_timeout_sec   the per-run budget in seconds (platform default
                              360, maximum 600). The JobPod's deadline derives
                              from it, and a run killed there records no score.
-    engine_id                pin the challenge to this engine (e.g. one with the
-                             memory the scorer needs). Absent or None keeps the
-                             kind's default engine. Pinning goes through the
-                             admin configuration route, so the creator key must
-                             belong to an admin account.
+    machine                  pin the challenge to this machine, by name (e.g.
+                             "large", whose job memory cap fits the scorer).
+                             Absent or None keeps the machine the platform
+                             resolved at creation (the kind's default queue).
+                             The name must be among `machines(kernel_version)`
+                             of the creator key; moving it is an admin setting.
     agent_max_time_per_step_second
                              flex_v1: the default per-call deadline; Agent()
                              gets min(60, max(5, 10 x it)) s to load. An admin
-                             setting, like engine_id.
+                             setting, like machine.
 Optional config.py keys read by `attach` only:
     pass_threshold           the score a student must reach for the module to
                              count the challenge validated, for a course that
@@ -145,6 +146,24 @@ PACKAGES_BY_COURSE = {
                                        "mlp-s8-arith-gpt",
                                        "mlp-project-ds-harness"],
 }
+
+
+def _exercise_packages() -> dict:
+    """exercise_v1 packages (one in-lesson exercise set per course module) are
+    not listed above: each config.py names its `course`, and the course order
+    is the package name order (`pfz-01-…`, `pym-s1-exercices`, …)."""
+    found: dict = {}
+    for cfg_file in sorted(PACKAGES_DIR.glob("*/config.py")):
+        ns: dict = {}
+        exec(cfg_file.read_text(), ns)
+        cfg = ns.get("CONFIG") or {}
+        if cfg.get("kernel_version") == "exercise_v1":
+            found.setdefault(cfg["course"], []).append(cfg_file.parent.name)
+    return found
+
+
+for _course, _pkgs in _exercise_packages().items():
+    PACKAGES_BY_COURSE.setdefault(_course, []).extend(_pkgs)
 PACKAGES = [p for pkgs in PACKAGES_BY_COURSE.values() for p in pkgs]
 
 # The platform's own default (`CompetitionConfiguration.submission_filename`,
@@ -206,10 +225,13 @@ def validate_config(cfg: dict) -> None:
         if len(cfg.get(key) or "") > limit:
             raise SystemExit(f"{pkg}: {key} is {len(cfg[key])} characters, "
                              f"the platform stores at most {limit}")
-    engine_id = cfg.get("engine_id")
-    if engine_id is not None and (not _is_int(engine_id) or engine_id < 1):
-        raise SystemExit(f"{pkg}: engine_id must be a positive int or None, "
-                         f"got {engine_id!r}")
+    if "engine_id" in cfg:
+        raise SystemExit(f"{pkg}: engine_id is gone (engines became machines); "
+                         f"name the machine with \"machine\" instead")
+    machine = cfg.get("machine")
+    if machine is not None and (not isinstance(machine, str) or not machine):
+        raise SystemExit(f"{pkg}: machine must be a machine name or None, "
+                         f"got {machine!r}")
     if "agent_max_time_per_step_second" in cfg and cfg["kernel_version"] != "flex_v1":
         raise SystemExit(f"{pkg}: agent_max_time_per_step_second is a flex_v1 "
                          f"setting, not {cfg['kernel_version']}")
@@ -403,23 +425,30 @@ def verify_benchmark(cfg: dict, status: dict) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# settings, engine, benchmark file — shared by build and refresh
+# settings, machine, benchmark file — shared by build and refresh
 # --------------------------------------------------------------------------- #
-def pin_engine(client, cid: int, cfg: dict) -> None:
-    """Point the challenge at `engine_id`, when the package names one.
+def pin_machine(client, cid: int, cfg: dict) -> None:
+    """Move the challenge to the machine `machine` names, when the package names one.
 
-    Without the key the challenge keeps the engine the platform chose for its
-    kind at creation, which is what every package did before this key existed.
+    Without the key the challenge keeps the machine the platform resolved at
+    creation (the default queue of its kind).
     """
-    engine_id = cfg.get("engine_id")
-    if engine_id is None:
-        print("    engine: the kind's default (no engine_id in config.py)")
+    name = cfg.get("machine")
+    if name is None:
+        print("    machine: the kind's default queue (no machine in config.py)")
         return
-    resp = client.update_challenge_configuration(cid, engine_id=engine_id)
-    if resp["engine_id"] != engine_id:
-        raise RuntimeError(f"{cfg['name']}: asked for engine {engine_id}, the "
-                           f"server reports engine {resp['engine_id']}")
-    print(f"    engine pinned: id={engine_id}")
+    by_name = {m["name"]: m for m in client.machines(cfg["kernel_version"])}
+    if name not in by_name:
+        raise RuntimeError(f"{cfg['name']}: no machine {name!r} with a "
+                           f"{cfg['kernel_version']} queue visible to this key "
+                           f"(have: {sorted(by_name)})")
+    machine_id = by_name[name]["id"]
+    resp = client.update_settings(cid, machine_id=machine_id)
+    got = resp["configuration"]["machine_id"]
+    if got != machine_id:
+        raise RuntimeError(f"{cfg['name']}: asked for machine {name!r} (id {machine_id}), "
+                           f"the server reports machine id {got}")
+    print(f"    machine pinned: {name} (id={machine_id})")
 
 
 def apply_settings(client, cid: int, cfg: dict) -> None:
@@ -519,7 +548,7 @@ def build_one(client, cfg: dict, state: dict, base_url: str) -> int:
     print(f"\n=== {name}  [{cfg['kernel_version']}]  ({cfg['_pkg']})")
 
     existing = find_existing(client, name)
-    if existing and existing.get("is_started"):
+    if existing and existing.get("status") == "started":
         print(f"    already live: id={existing['id']} — settings are locked, skipping.")
         return existing["id"]
     preflight(cfg)
@@ -536,7 +565,7 @@ def build_one(client, cfg: dict, state: dict, base_url: str) -> int:
         cid = comp["challenge_id"]   # SDK >= 2.0 reply key
         print(f"    created id={cid} (is_public={cfg.get('is_public_initial', False)})")
 
-    pin_engine(client, cid, cfg)
+    pin_machine(client, cid, cfg)
 
     client.set_competition_markdown(cid, (pkg_dir / "overview.md").read_text())
     print("    overview.md published")
@@ -599,12 +628,114 @@ def build_one(client, cfg: dict, state: dict, base_url: str) -> int:
     return cid
 
 
+# A cold ExercisePod: image pull + zygote warm-up. A pool with room for fewer
+# ExercisePods than the course has sets keeps the next one Pending until an
+# earlier one scales to zero (30 idle minutes): pass --ready-timeout 2400 then.
+EXERCISE_READY_TIMEOUT_S = 300
+
+# The ExercisePod's two containers (grader, runner) each request what these
+# say. The platform default (200m / 256Mi, sized for a JobPod's env.py) books
+# 512Mi a pod while an idle one uses ~100Mi (grader ~26Mi, runner ~73Mi; prod
+# 2026-11-07), so a pool fits half the sets it could. Limits stay the
+# platform's (500m / 1024Mi): an attempt may still burst. A package may
+# override them under config.py `settings`.
+EXERCISE_POD_SIZING = {"env_cpu_request": "50m", "env_memory_request": "128Mi"}
+
+
+def wait_exercise_ready(client, cid: int, timeout_s: int = EXERCISE_READY_TIMEOUT_S) -> dict:
+    """Poll the creator view until the ExercisePod has loaded env.py and passed
+    its self-test (`env_status=ready`). `error` names the exercise whose
+    solution failed or whose wrong passed: fail with it."""
+    deadline = time.time() + timeout_s
+    while True:
+        admin = client.exercise_admin(cid)
+        status = admin.get("env_status")
+        if status == "ready":
+            return admin
+        if status == "error":
+            raise SystemExit(f"challenge {cid}: env_status=error — "
+                             f"{admin.get('env_status_message')}")
+        if time.time() > deadline:
+            raise SystemExit(f"challenge {cid}: env_status={status!r} after {timeout_s}s "
+                             f"(checker_online={admin.get('checker_online')}); is there an "
+                             f"exercise_v1 queue on this platform?")
+        time.sleep(5)
+
+
+def build_exercise_one(client, cfg: dict, state: dict, base_url: str,
+                       ready_timeout_s: int = EXERCISE_READY_TIMEOUT_S) -> int:
+    """One exercise set: create (hidden), pod sizing, overview, env.py, start,
+    wait for the pod's self-test. A started set whose env.py or sizing differs
+    from the package is stopped, updated and restarted (attempts and scores are
+    kept: they hang off exercise keys, and a key that left env.py only goes
+    inactive; the sizing settings are frozen while a challenge is started)."""
+    name, pkg_dir = cfg["name"], cfg["_dir"]
+    print(f"\n=== {name}  [exercise_v1]  ({cfg['_pkg']})")
+    for key in ("course", "module_slug", "label", "pass_threshold"):
+        if cfg.get(key) is None:
+            raise SystemExit(f"{cfg['_pkg']}: config.py needs {key!r}")
+    for fname in ("overview.md", "env.py"):
+        if not (pkg_dir / fname).is_file():
+            raise SystemExit(f"{cfg['_pkg']}: {fname} missing")
+    env_text = (pkg_dir / "env.py").read_text()
+    sizing = {**EXERCISE_POD_SIZING, **(cfg.get("settings") or {})}
+
+    existing = find_existing(client, name)
+    if existing:
+        cid = existing["id"]
+        live = client.list_env_files(cid)["files"].get("env.py") or {}
+        conf = client.creator_challenge(cid)["configuration"]
+        stale = sorted(k for k, v in sizing.items() if conf.get(k) != v)
+        if existing.get("status") == "started":
+            if live.get("content") == env_text and not stale:
+                print(f"    live id={cid}, env.py and sizing unchanged")
+                client.set_competition_markdown(cid, (pkg_dir / "overview.md").read_text())
+            else:
+                client.stop_competition(cid)
+                why = ", ".join((["env.py"] if live.get("content") != env_text else []) + stale)
+                print(f"    live id={cid}, changed ({why}): stopped to update")
+                existing = {**existing, "status": "stopped"}
+        else:
+            print(f"    reusing id={cid} ({existing.get('status')})")
+    else:
+        comp = client.create_competition(name=name, kernel_version="exercise_v1",
+                                         description=cfg["label"],
+                                         is_public=cfg.get("is_public_initial", False))
+        cid = comp["challenge_id"]
+        print(f"    created id={cid} on {comp.get('machine_name')}")
+
+    if not existing or existing.get("status") != "started":
+        stored = client.update_settings(cid, **sizing)["configuration"]
+        if any(stored.get(k) != v for k, v in sizing.items()):
+            raise RuntimeError(f"{name}: asked for {sizing}, the server stored "
+                               f"{ {k: stored.get(k) for k in sizing} }")
+        print(f"    sizing: {sizing}")
+        client.set_competition_markdown(cid, (pkg_dir / "overview.md").read_text())
+        client.update_env_file_content(cid, "env.py", env_text)
+        print("    overview.md + env.py uploaded")
+        client.start_competition(cid)
+        print(f"    started id={cid}")
+    admin = wait_exercise_ready(client, cid, ready_timeout_s)
+    active = [e for e in admin["exercises"] if e["is_active"]]
+    print(f"    ready: {len(active)} exercises, "
+          f"{sum(e['points'] for e in active)} points")
+
+    state.setdefault("competitions", {})[cfg["_pkg"]] = {
+        "id": cid, "name": name, "module_slug": cfg["module_slug"], "label": cfg["label"],
+    }
+    write_state(base_url, state)
+    return cid
+
+
 def do_build(args):
     client = connect("MLARENA_API_KEY", args.base_url)
     state = read_state(args.base_url)
     for pkg in args.packages:
         cfg = load_config(pkg)
-        build_one(client, cfg, state, args.base_url)
+        if cfg["kernel_version"] == "exercise_v1":
+            build_exercise_one(client, cfg, state, args.base_url, args.ready_timeout)
+        else:
+            build_one(client, cfg, state, args.base_url)
     do_status(args)
 
 
@@ -651,7 +782,7 @@ def refresh_one(client, user_client, cfg: dict, base_url: str,
 
     # Idempotent: a refresh interrupted after its stop leaves the challenge
     # stopped, and the platform refuses to stop it twice.
-    if existing.get("is_started"):
+    if existing.get("status") == "started":
         client.stop_competition(cid)
         print(f"    stopped id={cid}")
     else:
@@ -666,7 +797,7 @@ def refresh_one(client, user_client, cfg: dict, base_url: str,
         print(f"    deleted stale submission {r['submission_id']} "
               f"({r.get('submission_name')}, {cfg['metric']}={r.get('mean_reward')})")
 
-    pin_engine(client, cid, cfg)
+    pin_machine(client, cid, cfg)
 
     client.set_competition_markdown(cid, (pkg_dir / "overview.md").read_text())
     client.update_env_file_content(cid, "env.py", (pkg_dir / "env.py").read_text())
@@ -746,7 +877,7 @@ def do_status(args):
             continue
         detail = mine.get(entry["id"], {})
         print(f"  {pkg:18s} id={entry['id']:<5} "
-              f"started={detail.get('is_started')} public={detail.get('is_public')} "
+              f"status={detail.get('status')} public={detail.get('is_public')} "
               f"-> module {entry['module_slug'] or '(none)'}")
         print(f"  {'':18s} {args.base_url}/viewcompetition/{entry['id']}")
 
@@ -898,6 +1029,9 @@ def main():
     ap.add_argument("--keep-agents", action="store_true",
                     help="refresh only: the split is unchanged and only the "
                          "file names differ, so leave the leaderboard alone")
+    ap.add_argument("--ready-timeout", type=int, default=EXERCISE_READY_TIMEOUT_S,
+                    help="build, exercise_v1 sets: seconds to wait for the pod's "
+                         "self-test (env_status=ready)")
     args = ap.parse_args()
     args.packages = select_packages(args.course, args.only)
     {"build": do_build, "overview": do_overview, "refresh": do_refresh,

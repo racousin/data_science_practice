@@ -28,7 +28,7 @@ la plupart des agents ; l'apprentissage par renforcement est hors du projet. -->
   plus être jouée.
 
 Une partie dure au plus 42 coups, et le joueur qui commence a un léger
-avantage : c'est pourquoi les places alternent d'une partie à l'autre.
+avantage : c'est pourquoi les places sont tirées au sort à chaque partie.
 
 ---
 

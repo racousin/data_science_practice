@@ -40,6 +40,19 @@ with open("constantes_vitales.csv", encoding="utf-8") as f:
 
 ---
 
+## À vous : une ligne de CSV à la main
+
+Écrivez `temperature_ligne(ligne)`. `ligne` est une ligne du fichier de
+constantes vitales, avec ou sans `"\n"` final, dont les champs sont
+`id_patient,heure,frequence_cardiaque,pression_systolique,spo2,temperature`.
+La fonction renvoie la température (le 6e champ) en `float`. Exemple :
+`temperature_ligne("R03,12,96,118,95,38.4\n")` vaut `38.4`.
+
+```mlarena:exercise id={{pym-s3-exercices}} key=temperature-ligne
+```
+
+---
+
 ## Le module `csv`
 
 Découper à la main échoue dès qu'un champ contient une virgule entre guillemets. Le module `csv` de la bibliothèque standard gère ces cas.
@@ -89,6 +102,24 @@ with open("maxima.csv", "w", encoding="utf-8", newline="") as f:
     ecrivain = csv.writer(f)
     ecrivain.writerow(["id_patient", "temp_max"])
     ecrivain.writerow(["R03", 38.8])
+```
+
+---
+
+## À vous : écrire un fichier texte
+
+Écrivez `ecrire_febriles(patients, chemin)`, qui écrit dans le fichier
+`chemin` (en l'écrasant s'il existe) la ligne `Patients fébriles`, puis une
+ligne `- <id>` par patient de la liste, chaque ligne terminée par `"\n"`.
+Exemple : `ecrire_febriles(["R03", "R07"], "febriles.txt")` écrit :
+
+```text
+Patients fébriles
+- R03
+- R07
+```
+
+```mlarena:exercise id={{pym-s3-exercices}} key=ecrire-febriles
 ```
 
 ---

@@ -57,6 +57,16 @@ Les espaces servent aussi à montrer les priorités : `x = x*2 - 1` se lit mieux
 
 ---
 
+## Entraînement : mettre en forme
+
+On veut tester si la glycémie est manquante. Parmi quatre écritures de la
+même ligne, laquelle respecte la PEP 8 ?
+
+```mlarena:exercise id={{pym-s7-exercices}} key=mise-en-forme
+```
+
+---
+
 ## Lignes longues, imports, docstrings
 
 Une ligne trop longue se coupe à l'intérieur des parenthèses, indentée de 4 espaces :
@@ -102,6 +112,18 @@ def imc(poids_kg, taille_m):
 
 Les fonctions sont séparées par deux lignes vides, les blocs d'une fonction par une
 seule ligne vide au plus.
+
+---
+
+## Entraînement : une docstring
+
+La fonction `creatinine_umol_vers_mgdl(creatinine_umol)` divise une
+créatininémie en µmol/L par 88,4 pour l'obtenir en mg/dL. Elle est expliquée
+par un commentaire : remplacez-le par une **docstring** d'une ligne, qui dit
+ce que fait la fonction, sans changer son résultat.
+
+```mlarena:exercise id={{pym-s7-exercices}} key=docstring
+```
 
 ---
 

@@ -50,6 +50,20 @@ sinon.
 
 ---
 
+## Entraînement : un premier test
+
+La fonction `imc(poids_kg, taille_m)` est fournie par la vérification : ne la
+définissez pas. Écrivez `test_imc`, qui vérifie avec `assert` au moins deux
+cas calculés à la main, par exemple `imc(80, 2.0) == 20`. La vérification
+lance votre test sur le bon code (il doit passer), puis sur deux versions
+boguées (il doit échouer) : choisissez un second cas dont l'IMC n'est pas un
+nombre entier, et comparez-le arrondi (`round(..., 1)`).
+
+```mlarena:exercise id={{pym-s7-exercices}} key=premier-test
+```
+
+---
+
 ## Lancer pytest
 
 `pytest` cherche les fichiers `test_*.py`, y exécute les fonctions `test_*`, et résume :
@@ -130,6 +144,19 @@ qu'une exception est bien levée :
 def test_imc_taille_invalide():
     with pytest.raises(ValueError):
         imc(70, 0)
+```
+
+---
+
+## Entraînement : comparer des flottants
+
+Sans exécuter le code, qu'affiche cette ligne ?
+
+```python
+print(0.1 + 0.2 == 0.3)
+```
+
+```mlarena:exercise id={{pym-s7-exercices}} key=flottants
 ```
 
 ---

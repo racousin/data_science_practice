@@ -561,7 +561,7 @@ def build(solution: bool) -> dict:
         code(
             "assert isinstance(age, int) and isinstance(creatinine_umol_l, (int, float))",
             "assert math.isclose(clairance, 59.2, abs_tol=0.05), f\"clairance attendue ≈ 59.2 mL/min, obtenu {clairance}\"",
-            "assert math.isclose(imc, 23.66, abs_tol=0.01), f\"IMC attendu ≈ 23.7, obtenu {imc} : priorité des opérateurs ?\"",
+            "assert math.isclose(imc, 23.66, abs_tol=0.05), f\"IMC attendu ≈ 23.7, obtenu {imc} : priorité des opérateurs ?\"",
             "assert message == \"Clairance : 59.2 mL/min, IMC : 23.7\", f\"message : {message!r}\"",
             "print(\"✅ Exercice 9 réussi\")",
         ),
@@ -585,8 +585,10 @@ def build(solution: bool) -> dict:
             "",
             "La première ligne dit « Patient » pour un homme. Comme à l'exercice 5,",
             "sans `if` : `\"Patiente\"[:7 + femme]` vaut `\"Patient\"` pour un homme",
-            "(`femme` vaut `False`, donc 0) et `\"Patiente\"` pour une femme. La",
-            "clairance s'affiche avec une décimale (`:.1f`).",
+            "(`femme` vaut `False`, donc 0) et `\"Patiente\"` pour une femme. L'IMC",
+            "et la SC, déjà arrondis par leurs fonctions, s'insèrent tels quels",
+            "(`{imc}`, `{sc}`) : `SC : 1.9 m²`, et non `1.90`. La clairance",
+            "s'affiche avec une décimale (`:.1f`).",
         ),
         ex(
             [

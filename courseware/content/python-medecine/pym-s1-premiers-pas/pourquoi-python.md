@@ -16,8 +16,8 @@ comparer. Ne pas s'attarder sur l'historique. -->
 
 Python a été créé par Guido van Rossum à partir de 1989 et rendu public en
 1991. Son nom vient des *Monty Python*, pas du serpent. Van Rossum en a dirigé
-l'évolution jusqu'en 2018 ; le langage est depuis gouverné par un comité élu
-de la Python Software Foundation.
+l'évolution jusqu'en 2018 ; le langage est depuis gouverné par un comité de
+pilotage (*Steering Council*) élu par les développeurs du langage.
 
 Python est libre, gratuit, multiplateforme (Windows, macOS, Linux) et
 documenté sur [python.org](https://www.python.org).
@@ -30,6 +30,18 @@ Une ligne suffit pour un premier programme : pas de déclaration, pas de
 compilation, pas de fonction `main`.
 
 <!-- notes: Montrer que la ligne s'exécute telle quelle dans Colab. -->
+
+---
+
+## À vous : un premier programme
+
+Écrivez un programme d'une ligne qui affiche exactement la phrase
+`Bonjour, service de cardiologie` (virgule comprise), puis cliquez sur
+**Vérifier**. Les exercices d'entraînement placés dans les leçons ne comptent
+pas dans la note de la séance ; on peut vérifier autant de fois qu'on veut.
+
+```mlarena:exercise id={{pym-s1-exercices}} key=premier-programme
+```
 
 ---
 
@@ -90,6 +102,16 @@ avec :
 ```python
 import sys
 print(sys.version)
+```
+
+---
+
+## À vous : Python 2 ou Python 3 ?
+
+Ce cours utilise Python 3. Dans ce langage, que vaut l'expression `7 / 2` ?
+Choisissez la bonne réponse.
+
+```mlarena:exercise id={{pym-s1-exercices}} key=division-python3
 ```
 
 ---

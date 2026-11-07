@@ -171,7 +171,7 @@ def test_config_contract(cfg):
     assert cfg["label"] == cfg["dataset_label"] == "Critical Care Survival"
     assert cfg["submission_filename"] == "submission.csv.gz"
     assert cfg["max_upload_size_bytes"] == 50 * 1024 * 1024
-    assert cfg["engine_id"] == 27
+    assert cfg["machine"] == "large"
     assert cfg["metric"] == "auc" and cfg["metric2"] == "auc_train"
     assert (cfg["deployment_nb_constraint_run"], cfg["deployment_nb_initial_score_run"]) == (1, 1)
     assert cfg["is_public_initial"] is False

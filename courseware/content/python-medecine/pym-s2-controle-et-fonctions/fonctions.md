@@ -44,6 +44,18 @@ renvoyer.
 
 ---
 
+## À vous : renvoyer, pas afficher
+
+Écrivez `fahrenheit_vers_celsius(temperature_f)`, qui **renvoie** la
+température en degrés Celsius, (F − 32) × 5 / 9, arrondie à une décimale.
+Exemple : `fahrenheit_vers_celsius(98.6)` vaut `37.0`. Une fonction qui
+affiche le résultat avec `print` sans le renvoyer ne passe pas.
+
+```mlarena:exercise id={{pym-s2-exercices}} key=fahrenheit-celsius
+```
+
+---
+
 ## Paramètres nommés et valeurs par défaut
 
 La clairance de la créatinine selon Cockcroft et Gault (1976), créatinine en
@@ -126,6 +138,31 @@ print(dose)     # 0 : la variable globale n'a pas changé
 voit une affectation, donc une variable locale, lue avant d'exister. Le mot-clé
 `global dose` l'autoriserait, mais une fonction qui reçoit ses données en
 paramètres et les renvoie avec `return` est plus sûre et plus facile à tester.
+
+---
+
+## À vous : portée des variables
+
+**Sans exécuter de code**, qu'affiche ce programme ? Attention à
+`range(1, len(mesures))` et aux deux variables nommées `seuil`.
+
+```python
+seuil = 38.0
+
+def compter(mesures):
+    seuil = 37.5
+    n = 0
+    for i in range(1, len(mesures)):
+        if mesures[i] >= seuil:
+            n += 1
+    return n
+
+resultat = compter([38.2, 37.6, 36.9, 38.0])
+print(resultat, seuil)
+```
+
+```mlarena:exercise id={{pym-s2-exercices}} key=lire-portee
+```
 
 ---
 

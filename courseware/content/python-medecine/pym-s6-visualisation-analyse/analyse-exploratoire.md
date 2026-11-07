@@ -64,6 +64,23 @@ Pour une variable binaire comme l'anémie, on compare des **proportions** :
 
 ---
 
+## À vous : le taux de décès par groupe
+
+Écrivez `taux_deces(df, colonne)`, qui renvoie une **Series** : pour chaque
+valeur de `colonne`, la proportion de patients décédés (entre 0 et 1). La
+colonne `deces` vaut 0 ou 1 : sa moyenne dans un groupe est la proportion de
+décès (`groupby`, puis `.mean()`).
+
+Exemple : sur un petit tableau `df` de 12 patients, 5 anémiques dont 4
+décédés et 7 non anémiques dont 1 décédé, `taux_deces(df, "anemie")` vaut
+0,143 pour `0` et 0,8 pour `1`. Sur les 299 patients de `ic`, on retrouve
+0,294 et 0,357.
+
+```mlarena:exercise id={{pym-s6-exercices}} key=taux-deces-groupe
+```
+
+---
+
 ## Toutes les variables : corrélations
 
 $$
@@ -135,6 +152,16 @@ construction, un suivi de 10 jours. La variable est une **conséquence** de
 l'issue. De même, une association entre deux mesures peut s'expliquer par un
 **facteur de confusion** (l'âge élève la créatinine et le risque de décès).
 Avant de conclure, se demander comment les données ont été recueillies.
+
+---
+
+## À vous : lire une corrélation
+
+`suivi_jours` est la variable la plus corrélée au décès (Spearman −0,54).
+Choisissez l'explication correcte.
+
+```mlarena:exercise id={{pym-s6-exercices}} key=biais-suivi
+```
 
 ---
 

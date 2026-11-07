@@ -31,6 +31,19 @@ Les fonctions d'agrégation usuelles : `mean`, `median`, `sum`, `count`
 
 ---
 
+## À vous : durée moyenne par service
+
+Écrivez `duree_moyenne_par_service(sejours)` : elle reçoit un DataFrame avec
+les colonnes `service` et `duree_sejour` (en jours) et renvoie la Series des
+durées moyennes par service, **triée de la plus longue à la plus courte**.
+Exemple : deux séjours de 15 et 11 jours en Gériatrie, un de 7 jours en
+Pneumologie donnent `Gériatrie 13.0`, puis `Pneumologie 7.0`.
+
+```mlarena:exercise id={{pym-s5-exercices}} key=duree-par-service
+```
+
+---
+
 ## agg : plusieurs résumés à la fois
 
 `agg` applique plusieurs fonctions, et nomme les colonnes du résultat :
@@ -109,6 +122,18 @@ len(sejours), len(complet)                  # (600, 600)
 `how="left"` garde tous les séjours, avec `NaN` si le patient n'a pas de
 biologie ; `inner` ne garde que les clés communes ; `outer` garde tout.
 Les clés portent un nom différent ? `left_on="patient", right_on="id_patient"`.
+
+---
+
+## À vous : quel how ?
+
+On joint les séjours aux résultats de biologie :
+`sejours.merge(large, on="id_patient", how=...)`. Certains patients n'ont
+pas de biologie ; d'autres ont une biologie mais aucun séjour. Quel `how`
+garde chaque séjour, et seulement les séjours ?
+
+```mlarena:exercise id={{pym-s5-exercices}} key=jointure-how
+```
 
 ---
 

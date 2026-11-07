@@ -71,7 +71,8 @@ from check_sync import normalise, structure  # noqa: E402
 
 import lesson_sync  # noqa: E402
 from course_yaml import CourseYaml  # noqa: E402
-from publish_mlarena import LOCAL_IMAGE_RE, build_plan, load_state, save_state  # noqa: E402
+from publish_mlarena import (LOCAL_IMAGE_RE, build_plan, load_state, save_state,  # noqa: E402
+                             builder_links, set_exercise_refs, unresolve_exercise_refs)
 
 import mlarena  # noqa: E402
 import yaml  # noqa: E402
@@ -208,19 +209,21 @@ def main() -> int:
     source = yaml_path.read_text()
     manifest = yaml.safe_load(source)
     client = mlarena.connect(token, base_url=args.base_url)
+    set_exercise_refs(args.base_url)
     course = client.course(manifest["course"]["slug"])
     scope = args.module
     verb = "would " if args.dry_run else ""
 
     # ---- course.yaml ------------------------------------------------------ #
-    findings = structure(manifest, course, scope)
+    owned = builder_links(args.base_url)
+    findings = structure(manifest, course, scope, owned)
     todo = [f for f in findings if f.fix is None]
     fixes = sorted((f for f in findings if f.fix), key=lambda f: ORDER.index(f.fix[0]))
     doc = CourseYaml(source)
     stale_files = [path for f in fixes if (path := apply(doc, f.fix, manifest))]
     edited = doc.text()
     pulled = yaml.safe_load(edited)
-    missed = [f for f in structure(pulled, course, scope) if f.fix]
+    missed = [f for f in structure(pulled, course, scope, owned) if f.fix]
     if missed:
         raise SystemExit("course.yaml edits did not land — nothing written:\n"
                          + "\n".join(f"  {f}" for f in missed))
@@ -257,6 +260,8 @@ def main() -> int:
             remote = client.get_lesson(row["id"])
             served = (remote.get("lesson", remote).get("body_md") or "").replace("\r\n", "\n")
             bodies[f"{mslug}/{lslug}"] = served
+            # A directive's challenge id back to its package reference (publish_mlarena).
+            served = unresolve_exercise_refs(served)
 
             def back(match: re.Match) -> str:
                 url = match.group(2)

@@ -22,7 +22,7 @@ est à ouvrir après avoir cherché.
 4. `colonnes_libres`, avec `enumerate`.
 5. Une partie entièrement au hasard avec la boucle de PettingZoo.
 6. `AgentAleatoire` : le contrat `setup` / `reset` / `choose_action`.
-7. `jouer_partie` : la boucle de ML-Arena, places alternées, `reset` avant chaque partie.
+7. `jouer_partie` : la boucle de ML-Arena, `reset` avant chaque partie ; le notebook alterne les places, ML-Arena les tire au sort.
    — *Lire du code 2* : un agent espion qui affiche ses appels à `reset`.
 8. `jouer_match`, puis ce que donne le hasard sur 200 parties (avantage au premier joueur, durée, nulles).
 9. `AgentPondere` : le centre plus probable, par héritage.

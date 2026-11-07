@@ -63,245 +63,245 @@
       },
       "lessons": {
         "pym-s1-premiers-pas/chaines-de-caracteres": {
-          "body": "5a9eef951a03c7123130512cd3fc709fc1684f34d9f37c0f0b73af868e376436",
+          "body": "a77fb80a4123f87ab8204cc849dbaa603ecda31be6a2ef6bbc1bc85b2e55bbf7",
           "estimated_minutes": 25,
           "gated": false,
           "is_published": true,
           "title": "Cha\u00eenes de caract\u00e8res"
         },
         "pym-s1-premiers-pas/colab-jupyter-scripts": {
-          "body": "af3b2efb4becd1f68cc6a27b93f9a11b5d21868ab19f0296d6a50f56a25c8ed9",
+          "body": "cbf9bc6bd1ba51e22514461e1837879b4d0e45db52ffa69e6cde4627319b51cc",
           "estimated_minutes": 25,
           "gated": false,
           "is_published": true,
           "title": "Colab, Jupyter et scripts"
         },
         "pym-s1-premiers-pas/exercices-s1": {
-          "body": "c190ceac5467d2b035a42e7e00076105990338e3a15fa780f4627ea2755decca",
+          "body": "e4555e39449421b162399a7edc10bf975e1c2cbecd275c6858dc59f54ad2f871",
           "estimated_minutes": 75,
           "gated": false,
           "is_published": true,
           "title": "Exercices \u2014 Calculs cliniques"
         },
         "pym-s1-premiers-pas/pourquoi-python": {
-          "body": "842932bfd5e69fff97c226cf2ab44fcf4ab476bc3905a16d28fdc37ef04bbb6d",
+          "body": "e7f696fc87b2dd3356ec9a90ddbf1d6e1ae3859575ca19a4499cc9d55cdf85cc",
           "estimated_minutes": 20,
           "gated": false,
           "is_published": true,
           "title": "Pourquoi Python en sant\u00e9"
         },
         "pym-s1-premiers-pas/variables-et-types": {
-          "body": "98f1f0e6c3da0dd6a542063e3657cc2c4f0119438aba9bbe8863400c2d09484f",
+          "body": "2efb11f084d915811a16f10adfd3db9a7f83d89d2dc4523d0c994010829d462a",
           "estimated_minutes": 35,
           "gated": false,
           "is_published": true,
           "title": "Variables, nombres et bool\u00e9ens"
         },
         "pym-s2-controle-et-fonctions/boucles": {
-          "body": "3fe86c87db262204df5c48d95f674defa34ee5dd1d3bdba04a94fa4bb2134b07",
+          "body": "b9b57d3d43bfb3e0c5673d28e36191813c62c011e4a84ca1e15de0d0319fa66a",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "Boucles"
         },
         "pym-s2-controle-et-fonctions/conditions": {
-          "body": "718cd70e04d65fe503ebf93ea426fc45f7aa8b60415b88895d7c8f58e4925b44",
+          "body": "4a4b0e3034da90d5ffefeef28b414a1cd201aba6c4e7b44672a6fd6bb4b7aa3e",
           "estimated_minutes": 25,
           "gated": false,
           "is_published": true,
           "title": "Conditions"
         },
         "pym-s2-controle-et-fonctions/exercices-s2": {
-          "body": "c52c5ebf1dd78c0270c34db6c8821a2c09dacbc0f5d6fa1f8d77a8c65014634c",
+          "body": "e65c930d4d614eee03f7a23deaa1426004bf2980466bc965c9d0437705d860c2",
           "estimated_minutes": 75,
           "gated": false,
           "is_published": true,
           "title": "Exercices \u2014 Scores cliniques"
         },
         "pym-s2-controle-et-fonctions/fonctions": {
-          "body": "5ff6b240302edbdd7a3a2b8ff0512be1cf3f82ef7918d572835ec3020143d482",
+          "body": "23908250450380a83714a5ab612223d2d7e4117dc0486789af262a26b5ec6c75",
           "estimated_minutes": 35,
           "gated": false,
           "is_published": true,
           "title": "Fonctions"
         },
         "pym-s2-controle-et-fonctions/lire-et-deboguer": {
-          "body": "aef94c519301ca6287c0f5695b06dafa13631e95303266a4bde223e48b57070c",
+          "body": "e04a41e4a3b2037fa1d4dc3447d6502e0fc2229c6f68fdc28e2a5326627ea4e1",
           "estimated_minutes": 20,
           "gated": false,
           "is_published": true,
           "title": "Lire et d\u00e9boguer du code"
         },
         "pym-s3-structures-de-donnees/dictionnaires-et-ensembles": {
-          "body": "c9e2f058848debd3a8c5cab262ea9ab273353257c2866113ec7e9e657eede655",
+          "body": "03bf54d0efa8d6f76baf1c883a328965260a8ede1bb4b42acf663532168c2207",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "Dictionnaires et ensembles"
         },
         "pym-s3-structures-de-donnees/exercices-s3": {
-          "body": "35ef7dd3b4858270c50bfa4b7bd1335b0b9e61fbc725a10c65b8d5036874bb08",
+          "body": "e7b635d245c5b01c3ee45ff353db1f549d4e2c937183e10959f985b863df158d",
           "estimated_minutes": 75,
           "gated": false,
           "is_published": true,
           "title": "Exercices \u2014 Dossiers patients"
         },
         "pym-s3-structures-de-donnees/lire-des-fichiers": {
-          "body": "aab159f5c8e7a7ab025a1deb93ad9b40ec70ac6c39b3f19140972bab7ec1a903",
+          "body": "4db2927c50af25c85e58cf530662fb4ae372b857334399181148510d601a6b64",
           "estimated_minutes": 25,
           "gated": false,
           "is_published": true,
           "title": "Lire et \u00e9crire des fichiers"
         },
         "pym-s3-structures-de-donnees/listes-et-tuples": {
-          "body": "0e208f451965d4247a6e2a30af6f6e45322085f4976186d0162a024b5d8172f8",
+          "body": "987017f2e448dd8f4816950f9f366d468d487b66c24e85127419403f78b3642e",
           "estimated_minutes": 35,
           "gated": false,
           "is_published": true,
           "title": "Listes et tuples"
         },
         "pym-s3-structures-de-donnees/mutabilite": {
-          "body": "71715ad8ed62a848fc1ef256962314a53f1a41dfce919c249c62d1d3a1141bb7",
+          "body": "354ef4ee35747d97f536741f2f93aef70bf4a24129c1acd47c83efbb8aaf98d0",
           "estimated_minutes": 20,
           "gated": false,
           "is_published": true,
           "title": "Mutabilit\u00e9 et r\u00e9f\u00e9rences"
         },
         "pym-s4-objets-et-modules/classes-et-objets": {
-          "body": "7cbaadf8b7aeb539481903659e591728fd283ac728ef69fd9ba635b127f48f35",
+          "body": "9eada1d0b7883a3e64f2d9f8e378e4b5be1d95906e6d7ca22f6ce616fc19a502",
           "estimated_minutes": 35,
           "gated": false,
           "is_published": true,
           "title": "Classes et objets"
         },
         "pym-s4-objets-et-modules/encapsulation-et-methodes-speciales": {
-          "body": "5a13daaff0ea48bac640d0f0d254de15acdaa6cd5eabb08df3b127365ff15289",
+          "body": "54ee981cb653afd9d595881b7e60afde88f4955ac9878ccc8695b8818d2478ba",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "Encapsulation et m\u00e9thodes sp\u00e9ciales"
         },
         "pym-s4-objets-et-modules/exercices-s4": {
-          "body": "86d46a366e04917817d5a510fbab7cb5ef6c3f4747dd7dd7e09ad58d2ebbb591",
+          "body": "379bd94f752ccb7f2889ede068d8cb6ce3d9c612c1c2e005f0b52c2abf244075",
           "estimated_minutes": 75,
           "gated": false,
           "is_published": true,
           "title": "Exercices \u2014 Mod\u00e9liser un patient"
         },
         "pym-s4-objets-et-modules/heritage": {
-          "body": "3510ffd0b57c069deef2f4ee70c152fdb6653ce34813b5f4421a4e1bd9293c0f",
+          "body": "bbf3ee1b93caa37940fce26d65fc736c806d03d62f88219f667dbed9d24efe7b",
           "estimated_minutes": 25,
           "gated": false,
           "is_published": true,
           "title": "H\u00e9ritage"
         },
         "pym-s4-objets-et-modules/modules-et-imports": {
-          "body": "73b60284ea52787fcf2735fb9fe5d19bb5a9ff3132601ac100bbf12d119384d6",
+          "body": "f1e70d5396436576747ba810686c08b4fd84365cd93f518d7329e0d53c984386",
           "estimated_minutes": 25,
           "gated": false,
           "is_published": true,
           "title": "Modules et imports"
         },
         "pym-s5-numpy-pandas/agreger-et-joindre": {
-          "body": "a987e8f1e9b0fb5a1e82b199543c8394f08fcf9e557adc16aa8da5385bfea89d",
+          "body": "d33823c930fa329a93e33fec2617c56c9ee8c8f59b252cb8f597738c4bfc8133",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "Agr\u00e9ger et joindre"
         },
         "pym-s5-numpy-pandas/exercices-s5": {
-          "body": "d75d65abf7bb59e0481430ca1c8d96aa69f9c0b0c5f1ac8ca7b9a32193ab6f79",
+          "body": "813a88a741dcfb087d7d9b5a6dde748793f450fb8630f0bf7655b09a6416a5e0",
           "estimated_minutes": 75,
           "gated": false,
           "is_published": true,
           "title": "Exercices \u2014 Un export hospitalier"
         },
         "pym-s5-numpy-pandas/nettoyer-des-donnees": {
-          "body": "2afe588aaad2d9ff6fd48768c67f2c827cd962950d6f14c53184fb566aa288c4",
+          "body": "c6cfe5d3867417b9ddca365fbcf998c3d15c6d0fdef7ab030735402262f8d742",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "Nettoyer des donn\u00e9es"
         },
         "pym-s5-numpy-pandas/numpy": {
-          "body": "663ca501ca29c50ebe0972782d379f6c058ac90e6dcd23bdc01ec772939c3816",
+          "body": "c98ce65e984f7a92207d27574b9672f04d8992abf3e5f00e3df486ed8a1eed9e",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "NumPy : calculer sur des tableaux"
         },
         "pym-s5-numpy-pandas/pandas-lire-et-explorer": {
-          "body": "83583ee38cc7a8d66443c86005779a2d4e232d2ca6b17e4bfb6c9e3e1e938c6e",
+          "body": "8736d89cc8ff4fb57e48a522d4c10180dcea88e846c34200863c93f7f497b1d9",
           "estimated_minutes": 35,
           "gated": false,
           "is_published": true,
           "title": "pandas : lire et explorer un tableau"
         },
         "pym-s6-visualisation-analyse/analyse-exploratoire": {
-          "body": "824312bb02f7c894c88f14a02d84ce051e0aa6a974573e8f6809d5a949fa643b",
+          "body": "94917f11a94637ba46c1ca6b079368fbb7fa23e64172f30689c7821ee2240512",
           "estimated_minutes": 35,
           "gated": false,
           "is_published": true,
           "title": "Analyse exploratoire"
         },
         "pym-s6-visualisation-analyse/exercices-s6": {
-          "body": "b83f94c3bb7f2a79dcc9ede70f21fbedcf2fa5f1c221ef76578fcf4617f6d48e",
+          "body": "673395c7971b9dd3860ba354fcd4fdc038222dd6f662de0d415de61764ecab73",
           "estimated_minutes": 90,
           "gated": false,
           "is_published": true,
           "title": "Exercices \u2014 Insuffisance cardiaque et COVID-19"
         },
         "pym-s6-visualisation-analyse/matplotlib": {
-          "body": "ecfee86a1bd66d34294901eef44bc77da55eb9fafdf5ae4974b24aa7f52efd64",
+          "body": "f4c651774aebdf7a80d25151b65487b8ee4cefc6d2e5776216391dafc166587b",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "Matplotlib : figure et axes"
         },
         "pym-s6-visualisation-analyse/seaborn": {
-          "body": "9dcadf1a8f202539915a7a54e85ecd96273307294542ced6cedee55f24ef14cf",
+          "body": "564c6448e7439c9e5e811a6aa401da40b029a542f42ff73b6b92daca7ad47f4a",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "seaborn : graphiques statistiques"
         },
         "pym-s7-code-de-qualite/exercices-s7": {
-          "body": "5fcca0ba85b3a8361affedbc4aaa863699c16fcb62ed55f2ed7e908fe1025b99",
+          "body": "b4efb09a11c15d40009113b3c79f8f704c174d3a9eebf038875afdfcd8f47f02",
           "estimated_minutes": 90,
           "gated": false,
           "is_published": true,
           "title": "Exercices \u2014 Le package medcalc"
         },
         "pym-s7-code-de-qualite/packages": {
-          "body": "03bfce5dc348459415cf0d25b6b6479526e45458ca53d73376041c60327cb165",
+          "body": "df6cadd4a373bb8ef2f64f40def7684d9b051b8273857c45969e5b4def6914fd",
           "estimated_minutes": 30,
           "gated": false,
           "is_published": true,
           "title": "Structurer un projet en package"
         },
         "pym-s7-code-de-qualite/pep8-et-pylint": {
-          "body": "f94194936c145af4350872142b43b6ebf375f145175c613b788bd82a787e711e",
+          "body": "a49564719e0c3fcbdaf9c2c2917df6363890345dac0112d97c0104b900797ffa",
           "estimated_minutes": 25,
           "gated": false,
           "is_published": true,
           "title": "PEP 8 et pylint"
         },
         "pym-s7-code-de-qualite/tests-unitaires": {
-          "body": "5dce958a52fda94e04ead10e5c5ed05a9f0423a736c4c4bc7c08821f5fc85079",
+          "body": "9d155429c907112fb1ab48907bdb92f1f8ca5900fc6345d6a9aef2e4776684a4",
           "estimated_minutes": 35,
           "gated": false,
           "is_published": true,
           "title": "Tests unitaires avec pytest"
         },
         "pym-s8-projet-puissance-4/lab-1-comprendre-le-jeu": {
-          "body": "b3a15066137271fd2a96fc475ffa670edcefee050d35e827e09e91221be379af",
+          "body": "fac3c7084e7f790d10a9b99220375fac60d70b07455ede1b5c940ef00ef22894",
           "estimated_minutes": 60,
           "gated": false,
           "is_published": true,
           "title": "Lab 1 \u2014 Comprendre le jeu et jouer au hasard"
         },
         "pym-s8-projet-puissance-4/lab-2-agent-a-regles": {
-          "body": "c3af3644fddc83f654c6e71191fa4682ed5c2deb66008acd04af43758421a33c",
+          "body": "808c3ad12a3f54e42eefeb50e5ab30edb79760edd6760d20030584eb47ea8cc4",
           "estimated_minutes": 60,
           "gated": false,
           "is_published": true,
@@ -322,7 +322,7 @@
           "title": "Lab 4 \u2014 Minimax et soumission sur ML-Arena"
         },
         "pym-s8-projet-puissance-4/projet-puissance-4": {
-          "body": "ed6c622cb504d85ef82a8f07025f79322c7b6925c78bcf9bf03630a3aabfffb2",
+          "body": "f780cf22705ebe4a1ff09c54ee357cea27961cd62897befc67a3715b06bebe8d",
           "estimated_minutes": 20,
           "gated": false,
           "is_published": true,

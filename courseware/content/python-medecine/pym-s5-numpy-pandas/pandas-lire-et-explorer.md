@@ -114,6 +114,17 @@ patient d'étiquette 0, `iloc[0]` est la ligne qui se trouve en premier.
 
 ---
 
+## À vous : loc ou iloc ?
+
+On trie les patients du plus âgé au plus jeune :
+`tri = ic.sort_values("age", ascending=False)`. Quelle expression donne la
+ligne du patient le plus âgé ?
+
+```mlarena:exercise id={{pym-s5-exercices}} key=loc-ou-iloc
+```
+
+---
+
 ## Filtrer avec des conditions
 
 Comme avec NumPy, une condition sur une colonne donne un masque booléen,
@@ -132,6 +143,19 @@ sévère : la mortalité y est deux fois plus élevée que dans l'ensemble.
 Pour les textes, l'accesseur `.str` fournit `startswith`, `contains`,
 `lower`… : `df[df["diagnostic_cim10"].str.startswith("I")]` garde les
 maladies de l'appareil circulatoire (codes I00–I99, chapitre IX de la CIM-10).
+
+---
+
+## À vous : fraction d'éjection basse
+
+Écrivez `patients_fe_basse(ic, seuil=30)` : elle reçoit un DataFrame de
+patients qui a une colonne `fraction_ejection` (en %) et renvoie les lignes,
+avec toutes leurs colonnes, des patients dont la fraction d'éjection est
+**strictement inférieure** au seuil. Le paramètre `seuil` vaut 30 par
+défaut ; `patients_fe_basse(ic, seuil=40)` doit utiliser 40.
+
+```mlarena:exercise id={{pym-s5-exercices}} key=fe-basse
+```
 
 ---
 
