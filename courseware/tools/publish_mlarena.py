@@ -60,7 +60,7 @@ STATE_FILENAME = ".mlarena-state.json"
 LOCAL_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\((?!https?://|/)([^)\s]+)\)")
 
 COURSE_META_FIELDS = {"name", "code", "description", "visibility",
-                      "instructor_name", "start_date", "end_date"}
+                      "start_date", "end_date"}
 MODULE_META_FIELDS = {"title", "summary", "icon", "visibility"}
 
 
@@ -348,7 +348,6 @@ class Syncer:
             code=spec.get("code"),
             start_date=spec.get("start_date"),
             end_date=spec.get("end_date"),
-            instructor_name=spec.get("instructor_name"),
             slug=spec.get("slug"),
             description=spec.get("description"),
             visibility=spec.get("visibility"),

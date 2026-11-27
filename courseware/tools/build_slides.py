@@ -790,9 +790,7 @@ def build_module(base: str, course: dict, module: dict, out_dir: str,
     asset_roots = [base, os.path.join(base, "assets"), os.path.dirname(base)]
     deck = DeckBuilder(asset_roots, strict_assets, math)
 
-    eyebrow = course.get("name", "")
-    deck.cover(module["title"], module.get("summary", ""),
-               f"{eyebrow} · {course.get('instructor_name', '')}".strip(" ·"))
+    deck.cover(module["title"], module.get("summary", ""), course.get("name", ""))
 
     for lesson in module.get("lessons", []):
         if not lesson.get("in_deck", True):

@@ -18,7 +18,6 @@ course:
   code: PYZERO-2026
   slug: python-from-zero
   visibility: public
-  instructor_name: Raphael Cousin
   start_date: '2026-11-09'
   end_date: '2027-07-31'
   description: 'A first course in Python for complete beginners, in twelve modules of about three hours.

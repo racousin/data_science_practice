@@ -56,7 +56,7 @@ IMAGE_RE = re.compile(r"(!\[[^\]]*\]\()([^)\s]+)(\))")
 # updated. `estimated_minutes` is guarded only when the manifest declares one,
 # because that is the only case in which the publisher sends it.
 COURSE_FIELDS = ("name", "code", "description", "visibility",
-                 "instructor_name", "start_date", "end_date")
+                 "start_date", "end_date")
 MODULE_FIELDS = ("title", "summary", "icon")
 LESSON_FIELDS = ("title", "is_published", "gated", "estimated_minutes")
 

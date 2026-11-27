@@ -97,7 +97,7 @@ def live_course():
     """MANIFEST as the server holds it after a round of website edits."""
     return {
         "name": "Course", "code": None, "slug": "course", "visibility": "public",
-        "instructor_name": None, "start_date": "2026-09-15",
+        "start_date": "2026-09-15",
         "end_date": None, "description": "Line one.\n\nLine two.",
         "modules": [
             {"slug": "s1", "id": 19, "title": "Session 1 — Renamed",

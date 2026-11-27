@@ -26,7 +26,6 @@ course:
   code: "PYMED-2026"
   slug: python-medecine
   visibility: public
-  instructor_name: "Raphael Cousin"
   # PLACEHOLDER — no term dates were given; the end date is far enough out that
   # the enrol route (410 after end_date) stays open for the school year.
   start_date: "2026-10-19"
